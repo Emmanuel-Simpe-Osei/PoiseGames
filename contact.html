@@ -1,0 +1,522 @@
+<link href="./output.css" rel="stylesheet" />
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BetPredict Pro - Premium Betting Insights</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      .nav-gradient {
+        background: linear-gradient(135deg, #0b5fb0 0%, #0f214d 100%);
+      }
+      .btn-gradient {
+        background: linear-gradient(135deg, #2ba3ec 0%, #0b5fb0 100%);
+      }
+      .btn-gradient:hover {
+        background: linear-gradient(135deg, #0b5fb0 0%, #2ba3ec 100%);
+      }
+      .underline-animation {
+        position: relative;
+      }
+      .underline-animation:after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: -4px;
+        left: 0;
+        background-color: #2ba3ec;
+        transition: width 0.3s;
+      }
+      .underline-animation:hover:after {
+        width: 100%;
+      }
+      .mobile-menu {
+        background: linear-gradient(135deg, #0b5fb0 0%, #0f214d 100%);
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(-10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .animate-menu-item {
+        animation: fadeIn 0.3s ease forwards;
+      }
+    </style>
+  </head>
+  <body class="bg-[#EBFCFF]">
+    <!-- Navbar -->
+
+    <nav class="nav-gradient shadow-lg fixed w-full top-0 z-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-20">
+          <!-- Logo -->
+          <div class="flex-shrink-0 flex items-center">
+            <a href="index.html" class="flex items-center">
+              <div class="bg-[#2BA3EC] p-2 rounded-lg">
+                <i class="fas fa-chart-line text-[#EFEDCE] text-xl"></i>
+              </div>
+              <span class="ml-3 text-white text-2xl font-bold">
+                Bet<span class="text-[#AAF1FF]">Predict</span>
+              </span>
+            </a>
+          </div>
+
+          <!-- Desktop Menu -->
+          <div class="hidden md:block">
+            <div class="ml-10 flex items-center space-x-8">
+              <a
+                href="index.html"
+                class="text-[#EBFCFF] hover:text-[#AAF1FF] underline-animation font-medium"
+              >
+                <i class="fas fa-home mr-1"></i> Home
+              </a>
+              <a
+                href="predictions.html"
+                class="text-[#EBFCFF] hover:text-[#AAF1FF] underline-animation font-medium"
+              >
+                <i class="fas fa-trophy mr-1"></i> Games
+              </a>
+              <a
+                href="about.html"
+                class="text-[#EBFCFF] hover:text-[#AAF1FF] underline-animation font-medium"
+              >
+                <i class="fas fa-info-circle mr-1"></i> About
+              </a>
+              <a
+                href="contact.html"
+                class="text-[#EBFCFF] hover:text-[#AAF1FF] underline-animation font-medium"
+              >
+                <i class="fas fa-envelope mr-1"></i> Contact
+              </a>
+
+              <!-- Auth Buttons -->
+              <div id="auth-buttons" class="ml-6 flex items-center space-x-4">
+                <a
+                  href="login.html"
+                  class="px-4 py-2 rounded-md text-sm font-medium text-[#0F214D] bg-[#EFEDCE] hover:bg-[#AAF1FF] transition"
+                >
+                  <i class="fas fa-sign-in-alt mr-1"></i> Login
+                </a>
+                <a
+                  href="signup.html"
+                  class="px-4 py-2 rounded-md text-sm font-medium text-white btn-gradient hover:shadow-md transition"
+                >
+                  <i class="fas fa-user-plus mr-1"></i> Sign Up
+                </a>
+              </div>
+
+              <!-- User Profile -->
+              <div id="user-profile" class="ml-6 hidden">
+                <div class="relative">
+                  <button class="flex items-center focus:outline-none">
+                    <span class="text-[#EBFCFF] mr-2">John</span>
+                    <div
+                      class="w-8 h-8 rounded-full bg-[#2BA3EC] flex items-center justify-center text-white"
+                    >
+                      <i class="fas fa-user"></i>
+                    </div>
+                  </button>
+                  <div
+                    class="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 hidden group-hover:block"
+                  >
+                    <a
+                      href="#"
+                      class="block px-4 py-2 text-sm text-[#0F214D] hover:bg-[#EBFCFF]"
+                    >
+                      <i class="fas fa-user mr-2"></i> Profile
+                    </a>
+                    <a
+                      href="#"
+                      class="block px-4 py-2 text-sm text-[#0F214D] hover:bg-[#EBFCFF]"
+                    >
+                      <i class="fas fa-cog mr-2"></i> Settings
+                    </a>
+                    <a
+                      href="login.html"
+                      id="logout-btn"
+                      class="block px-4 py-2 text-sm text-red-500 hover:bg-[#EBFCFF]"
+                    >
+                      <i class="fas fa-sign-out-alt mr-2"></i> Logout
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mobile menu button -->
+          <div class="md:hidden flex items-center">
+            <button
+              id="mobile-menu-button"
+              class="text-[#EBFCFF] hover:text-[#AAF1FF] focus:outline-none"
+            >
+              <i class="fas fa-bars text-xl"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile menu -->
+      <div id="mobile-menu" class="mobile-menu md:hidden hidden pb-4">
+        <div class="px-4 pt-2 space-y-2">
+          <a
+            href="index.html"
+            class="block px-3 py-3 text-[#EBFCFF] hover:bg-[#2BA3EC]/30 rounded-md animate-menu-item"
+            style="animation-delay: 0.1s"
+          >
+            <i class="fas fa-home mr-2 text-[#AAF1FF]"></i> Home
+          </a>
+          <a
+            href="predictions.html"
+            class="block px-3 py-3 text-[#EBFCFF] hover:bg-[#2BA3EC]/30 rounded-md animate-menu-item"
+            style="animation-delay: 0.2s"
+          >
+            <i class="fas fa-trophy mr-2 text-[#AAF1FF]"></i> Games
+          </a>
+          <a
+            href="#about.html"
+            class="block px-3 py-3 text-[#EBFCFF] hover:bg-[#2BA3EC]/30 rounded-md animate-menu-item"
+            style="animation-delay: 0.3s"
+          >
+            <i class="fas fa-info-circle mr-2 text-[#AAF1FF]"></i> About
+          </a>
+          <a
+            href="contact.html"
+            class="block px-3 py-3 text-[#EBFCFF] hover:bg-[#2BA3EC]/30 rounded-md animate-menu-item"
+            style="animation-delay: 0.4s"
+          >
+            <i class="fas fa-envelope mr-2 text-[#AAF1FF]"></i> Contact
+          </a>
+
+          <div class="pt-2 border-t border-[#2BA3EC]/30">
+            <div id="mobile-auth-buttons" class="space-y-2 mt-2">
+              <a
+                href="login.html"
+                class="block px-3 py-3 text-center text-[#0F214D] bg-[#EFEDCE] hover:bg-[#AAF1FF] rounded-md animate-menu-item"
+                style="animation-delay: 0.5s"
+              >
+                <i class="fas fa-sign-in-alt mr-2"></i> Login
+              </a>
+              <a
+                href="signup.html"
+                class="block px-3 py-3 text-center text-white btn-gradient hover:shadow-md rounded-md animate-menu-item"
+                style="animation-delay: 0.6s"
+              >
+                <i class="fas fa-user-plus mr-2"></i> Sign Up
+              </a>
+            </div>
+
+            <div id="mobile-user-profile" class="hidden space-y-2 mt-2">
+              <div
+                class="px-3 py-3 flex items-center animate-menu-item"
+                style="animation-delay: 0.5s"
+              >
+                <div
+                  class="w-8 h-8 rounded-full bg-[#2BA3EC] flex items-center justify-center text-white mr-3"
+                >
+                  <i class="fas fa-user"></i>
+                </div>
+                <span class="text-[#EBFCFF]">John Doe</span>
+              </div>
+              <a
+                href="#"
+                class="block px-3 py-3 text-[#EBFCFF] hover:bg-[#2BA3EC]/30 rounded-md animate-menu-item"
+                style="animation-delay: 0.6s"
+              >
+                <i class="fas fa-user mr-2 text-[#AAF1FF]"></i> Profile
+              </a>
+              <a
+                href="#"
+                class="block px-3 py-3 text-[#EBFCFF] hover:bg-[#2BA3EC]/30 rounded-md animate-menu-item"
+                style="animation-delay: 0.7s"
+              >
+                <i class="fas fa-cog mr-2 text-[#AAF1FF]"></i> Settings
+              </a>
+              <a
+                href="index.html"
+                id="mobile-logout-btn"
+                class="block px-3 py-3 text-red-300 hover:bg-red-500/10 rounded-md animate-menu-item"
+                style="animation-delay: 0.8s"
+              >
+                <i class="fas fa-sign-out-alt mr-2"></i> Logout
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+    <!-- ===== Contact Section + Footer ===== -->
+
+    <style>
+      :root {
+        --nav-height: 6rem;
+      } /* default navbar height */
+      @keyframes fadeInUp {
+        0% {
+          opacity: 0;
+          transform: translateY(18px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .animate-fadeInUp {
+        animation: fadeInUp 0.7s ease forwards;
+      }
+    </style>
+
+    <section
+      id="contact"
+      style="
+        padding-top: var(--nav-height, 6rem);
+        scroll-margin-top: var(--nav-height, 6rem);
+      "
+      class="bg-[#EBFCFF] pb-16"
+    >
+      <div class="max-w-4xl mx-auto px-4 text-center">
+        <!-- Heading -->
+        <h1
+          class="text-4xl md:text-5xl font-extrabold text-[#0F214D] mb-4 animate-fadeInUp"
+        >
+          Contact Us
+        </h1>
+        <p
+          class="text-lg text-[#0B5FB0] mb-8 animate-fadeInUp"
+          style="animation-delay: 0.05s"
+        >
+          We’d love to hear from you. The fastest way to reach us is via
+          WhatsApp.
+        </p>
+
+        <!-- WhatsApp Button -->
+        <a
+          href="https://wa.me/233501234567"
+          target="_blank"
+          rel="noopener"
+          class="inline-flex items-center justify-center gap-3 px-6 py-3 rounded-lg bg-[#25D366] text-white font-bold text-lg shadow-lg hover:scale-105 transition-transform duration-300 animate-fadeInUp"
+          style="animation-delay: 0.1s"
+        >
+          <!-- WhatsApp Icon -->
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="w-6 h-6"
+            fill="currentColor"
+            viewBox="0 0 32 32"
+          >
+            <path
+              d="M16 .4A15.6 15.6 0 0 0 .4 16c0 2.8.7 5.5 2 7.9L0 32l8.4-2.2c2.3 1.3 5 2 7.8 2A15.6 15.6 0 0 0 16 .4zm0 28.4c-2.5 0-4.9-.6-7-1.8l-.5-.3-5 1.3 1.3-4.9-.3-.5A12.4 12.4 0 1 1 28.4 16 12.4 12.4 0 0 1 16 28.8zM23 19.6c-.4-.2-2.4-1.2-2.8-1.3-.4-.1-.7-.2-1 .2s-1.2 1.3-1.5 1.5c-.3.2-.6.3-1 .1-.4-.2-1.7-.6-3.3-2-1.2-1-2-2.3-2.2-2.7-.2-.4 0-.6.2-.8.2-.2.4-.4.6-.6s.3-.4.4-.6c.1-.2 0-.4 0-.6-.1-.2-1-2.4-1.4-3.3-.4-.9-.8-.8-1.1-.8h-.9c-.3 0-.6.1-.9.4s-1.2 1.2-1.2 2.9 1.2 3.3 1.4 3.5c.2.2 2.4 3.8 5.9 5.2 3.5 1.4 3.5.9 4.1.9.6 0 2.1-.8 2.4-1.6.3-.8.3-1.5.2-1.6s-.3-.2-.7-.4z"
+            />
+          </svg>
+          Chat on WhatsApp
+        </a>
+
+        <!-- Email fallback -->
+        <p
+          class="mt-6 text-gray-600 animate-fadeInUp"
+          style="animation-delay: 0.15s"
+        >
+          Prefer email? Reach us at
+          <a
+            href="mailto:support@predictpro.com"
+            class="text-[#0B5FB0] hover:underline"
+            >support@predictpro.com</a
+          >
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== Footer (Same as other pages) ===== -->
+    <footer class="bg-[#0F214D] text-[#EBFCFF] mt-12">
+      <div
+        class="max-w-7xl mx-auto px-4 py-10 grid grid-cols-1 md:grid-cols-3 gap-8"
+      >
+        <!-- Brand -->
+        <div class="space-y-3">
+          <div class="flex items-center gap-3">
+            <div
+              class="w-10 h-10 rounded-lg bg-[#2BA3EC] flex items-center justify-center text-[#0F214D] font-bold"
+            >
+              P
+            </div>
+            <span class="text-xl font-bold">PredictPro</span>
+          </div>
+          <p class="text-sm text-[#EBFCFF]/80">
+            Daily betting predictions — Free & premium tips with clear analytics
+            and correct score picks.
+          </p>
+          <div class="flex items-center gap-3 mt-3">
+            <a aria-label="Twitter" class="hover:opacity-90" href="#"
+              ><svg class="w-5 h-5" fill="currentColor"><path d="M..." /></svg
+            ></a>
+            <a aria-label="TikTok" class="hover:opacity-90" href="#"
+              ><svg class="w-5 h-5" fill="currentColor"><path d="M..." /></svg
+            ></a>
+            <a aria-label="Instagram" class="hover:opacity-90" href="#"
+              ><svg class="w-5 h-5" fill="currentColor"><path d="M..." /></svg
+            ></a>
+          </div>
+        </div>
+
+        <!-- Links -->
+        <div>
+          <h4 class="font-semibold mb-3 text-[#AAF1FF]">Quick Links</h4>
+          <ul class="space-y-2 text-sm text-[#EBFCFF]/90">
+            <li><a href="#" class="hover:underline">About Us</a></li>
+            <li><a href="#" class="hover:underline">Free Tips</a></li>
+            <li><a href="#" class="hover:underline">VIP Membership</a></li>
+            <li><a href="#" class="hover:underline">Correct Scores</a></li>
+          </ul>
+        </div>
+
+        <!-- Newsletter -->
+        <div>
+          <h4 class="font-semibold mb-3 text-[#AAF1FF]">Subscribe</h4>
+          <p class="text-sm text-[#EBFCFF]/80 mb-4">
+            Get daily picks sent to your inbox.
+          </p>
+          <form class="flex gap-2" onsubmit="return false;">
+            <input
+              id="subscribe-email-contact"
+              type="email"
+              placeholder="you@domain.com"
+              class="flex-1 rounded-lg px-4 py-2 border border-transparent focus:outline-none focus:ring-2 focus:ring-[#2BA3EC]"
+            />
+            <button
+              id="subscribe-btn-contact"
+              class="px-4 py-2 rounded-lg font-semibold bg-gradient-to-r from-[#2BA3EC] via-[#0B5FB0] to-[#0F214D] text-white"
+            >
+              Subscribe
+            </button>
+          </form>
+          <p class="text-xs text-[#EBFCFF]/60 mt-3">
+            No spam. Unsubscribe anytime.
+          </p>
+        </div>
+      </div>
+
+      <div class="border-t border-[#0B5FB0]/20">
+        <div
+          class="max-w-7xl mx-auto px-4 py-4 flex flex-col md:flex-row items-center justify-between text-xs text-[#EBFCFF]/70"
+        >
+          <span
+            >© <span id="year-contact"></span> PredictPro. All rights
+            reserved.</span
+          >
+          <div class="mt-3 md:mt-0">
+            Built with <span style="color: #aaf1ff">data</span> +
+            <span style="color: #2ba3ec">intuition</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Adjust navbar height
+      (function () {
+        const nav = document.querySelector(".site-nav");
+        if (nav) {
+          const h = Math.ceil(nav.getBoundingClientRect().height) + "px";
+          document.documentElement.style.setProperty("--nav-height", h);
+        }
+      })();
+      // Footer year
+      document.getElementById("year-contact").textContent =
+        new Date().getFullYear();
+      // Subscribe form feedback
+      document
+        .getElementById("subscribe-btn-contact")
+        ?.addEventListener("click", function () {
+          const email =
+            document.getElementById("subscribe-email-contact")?.value || "";
+          if (!email.includes("@")) return alert("Enter a valid email");
+          this.textContent = "Thanks!";
+          this.disabled = true;
+          setTimeout(() => {
+            this.textContent = "Subscribe";
+            this.disabled = false;
+          }, 2000);
+        });
+    </script>
+
+    <script>
+      // Mobile menu toggle
+      const mobileMenuButton = document.getElementById("mobile-menu-button");
+      const mobileMenu = document.getElementById("mobile-menu");
+
+      mobileMenuButton.addEventListener("click", () => {
+        mobileMenu.classList.toggle("hidden");
+      });
+
+      // Auth state management
+      //   let isLoggedIn = false;
+
+      //   function toggleAuthState() {
+      //     isLoggedIn = !isLoggedIn;
+      //     updateAuthUI();
+      //   }
+
+      //   function updateAuthUI() {
+      //     const authButtons = document.getElementById("auth-buttons");
+      //     const userProfile = document.getElementById("user-profile");
+      //     const mobileAuthButtons = document.getElementById(
+      //       "mobile-auth-buttons"
+      //     );
+      //     const mobileUserProfile = document.getElementById(
+      //       "mobile-user-profile"
+      //     );
+
+      //     if (isLoggedIn) {
+      //       authButtons.classList.add("hidden");
+      //       userProfile.classList.remove("hidden");
+      //       mobileAuthButtons.classList.add("hidden");
+      //       mobileUserProfile.classList.remove("hidden");
+      //     } else {
+      //       authButtons.classList.remove("hidden");
+      //       userProfile.classList.add("hidden");
+      //       mobileAuthButtons.classList.remove("hidden");
+      //       mobileUserProfile.classList.add("hidden");
+      //     }
+      //   }
+
+      //   // Initialize
+      //   updateAuthUI();
+
+      //   // Button event listeners
+      //   document
+      //     .querySelectorAll("#auth-buttons a, #mobile-auth-buttons a")
+      //     .forEach((btn) => {
+      //       btn.addEventListener("click", (e) => {
+      //         e.preventDefault();
+      //         toggleAuthState();
+      //       });
+      //     });
+
+      //   document.getElementById("logout-btn")?.addEventListener("click", (e) => {
+      //     e.preventDefault();
+      //     toggleAuthState();
+      //   });
+
+      //   document
+      //     .getElementById("mobile-logout-btn")
+      //     ?.addEventListener("click", (e) => {
+      //       e.preventDefault();
+      //       toggleAuthState();
+      //       mobileMenu.classList.add("hidden");
+      //     });
+    </script>
+  </body>
+</html>

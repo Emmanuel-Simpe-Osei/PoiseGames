@@ -1,0 +1,635 @@
+<link href="./output.css" rel="stylesheet" />
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BetPredict Pro - Premium Betting Insights</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      .nav-gradient {
+        background: linear-gradient(135deg, #0b5fb0 0%, #0f214d 100%);
+      }
+      .btn-gradient {
+        background: linear-gradient(135deg, #2ba3ec 0%, #0b5fb0 100%);
+      }
+      .btn-gradient:hover {
+        background: linear-gradient(135deg, #0b5fb0 0%, #2ba3ec 100%);
+      }
+      .underline-animation {
+        position: relative;
+      }
+      .underline-animation:after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: -4px;
+        left: 0;
+        background-color: #2ba3ec;
+        transition: width 0.3s;
+      }
+      .underline-animation:hover:after {
+        width: 100%;
+      }
+      .mobile-menu {
+        background: linear-gradient(135deg, #0b5fb0 0%, #0f214d 100%);
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(-10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .animate-menu-item {
+        animation: fadeIn 0.3s ease forwards;
+      }
+      /* New styles for login enhancements */
+      .player-badge {
+        background: linear-gradient(135deg, #4ade80 0%, #22d3ee 100%);
+      }
+      .admin-badge {
+        background: linear-gradient(135deg, #ffd700 0%, #ff8c00 100%);
+      }
+      .welcome-message {
+        background: linear-gradient(135deg, #0b5fb0 0%, #0f214d 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      @keyframes float {
+        0% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+        100% {
+          transform: translateY(0px);
+        }
+      }
+      .floating {
+        animation: float 3s ease-in-out infinite;
+      }
+      @keyframes confetti {
+        0% {
+          transform: translateY(0) rotate(0deg);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(100vh) rotate(360deg);
+          opacity: 0;
+        }
+      }
+      .confetti {
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        animation: confetti 3s linear forwards;
+      }
+    </style>
+  </head>
+  <body class="bg-[#EBFCFF]">
+    <!-- Navbar -->
+    <nav class="nav-gradient shadow-lg fixed w-full top-0 z-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-20">
+          <!-- Logo -->
+          <div class="flex-shrink-0 flex items-center">
+            <a href="index.html" class="flex items-center">
+              <div class="bg-[#2BA3EC] p-2 rounded-lg">
+                <i class="fas fa-chart-line text-[#EFEDCE] text-xl"></i>
+              </div>
+              <span class="ml-3 text-white text-2xl font-bold">
+                Bet<span class="text-[#AAF1FF]">Predict</span>
+              </span>
+            </a>
+          </div>
+
+          <!-- Desktop Menu -->
+          <div class="hidden md:block">
+            <div class="ml-10 flex items-center space-x-8">
+              <a
+                href="index.html"
+                class="text-[#EBFCFF] hover:text-[#AAF1FF] underline-animation font-medium"
+              >
+                <i class="fas fa-home mr-1"></i> Home
+              </a>
+              <a
+                href="predictions.html"
+                class="text-[#EBFCFF] hover:text-[#AAF1FF] underline-animation font-medium"
+              >
+                <i class="fas fa-trophy mr-1"></i> Games
+              </a>
+              <a
+                href="about.html"
+                class="text-[#EBFCFF] hover:text-[#AAF1FF] underline-animation font-medium"
+              >
+                <i class="fas fa-info-circle mr-1"></i> About
+              </a>
+              <a
+                href="contact.html"
+                class="text-[#EBFCFF] hover:text-[#AAF1FF] underline-animation font-medium"
+              >
+                <i class="fas fa-envelope mr-1"></i> Contact
+              </a>
+
+              <!-- Auth Buttons -->
+              <div id="auth-buttons" class="ml-6 flex items-center space-x-4">
+                <a
+                  href="login.html"
+                  class="px-4 py-2 rounded-md text-sm font-medium text-[#0F214D] bg-[#EFEDCE] hover:bg-[#AAF1FF] transition"
+                >
+                  <i class="fas fa-sign-in-alt mr-1"></i> Login
+                </a>
+                <a
+                  href="signup.html"
+                  class="px-4 py-2 rounded-md text-sm font-medium text-white btn-gradient hover:shadow-md transition"
+                >
+                  <i class="fas fa-user-plus mr-1"></i> Sign Up
+                </a>
+              </div>
+
+              <!-- User Profile -->
+              <div id="user-profile" class="ml-6 hidden">
+                <div class="relative">
+                  <button class="flex items-center focus:outline-none">
+                    <span class="text-[#EBFCFF] mr-2">John</span>
+                    <div
+                      class="w-8 h-8 rounded-full bg-[#2BA3EC] flex items-center justify-center text-white"
+                    >
+                      <i class="fas fa-user"></i>
+                    </div>
+                  </button>
+                  <div
+                    class="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 hidden group-hover:block"
+                  >
+                    <a
+                      href="#"
+                      class="block px-4 py-2 text-sm text-[#0F214D] hover:bg-[#EBFCFF]"
+                    >
+                      <i class="fas fa-user mr-2"></i> Profile
+                    </a>
+                    <a
+                      href="#"
+                      class="block px-4 py-2 text-sm text-[#0F214D] hover:bg-[#EBFCFF]"
+                    >
+                      <i class="fas fa-cog mr-2"></i> Settings
+                    </a>
+                    <a
+                      href="#"
+                      id="logout-btn"
+                      class="block px-4 py-2 text-sm text-red-500 hover:bg-[#EBFCFF]"
+                    >
+                      <i class="fas fa-sign-out-alt mr-2"></i> Logout
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mobile menu button -->
+          <div class="md:hidden flex items-center">
+            <button
+              id="mobile-menu-button"
+              class="text-[#EBFCFF] hover:text-[#AAF1FF] focus:outline-none"
+            >
+              <i class="fas fa-bars text-xl"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile menu -->
+      <div id="mobile-menu" class="mobile-menu md:hidden hidden pb-4">
+        <div class="px-4 pt-2 space-y-2">
+          <a
+            href="index.html"
+            class="block px-3 py-3 text-[#EBFCFF] hover:bg-[#2BA3EC]/30 rounded-md animate-menu-item"
+            style="animation-delay: 0.1s"
+          >
+            <i class="fas fa-home mr-2 text-[#AAF1FF]"></i> Home
+          </a>
+          <a
+            href="predictions.html"
+            class="block px-3 py-3 text-[#EBFCFF] hover:bg-[#2BA3EC]/30 rounded-md animate-menu-item"
+            style="animation-delay: 0.2s"
+          >
+            <i class="fas fa-trophy mr-2 text-[#AAF1FF]"></i> Games
+          </a>
+          <a
+            href="about.html"
+            class="block px-3 py-3 text-[#EBFCFF] hover:bg-[#2BA3EC]/30 rounded-md animate-menu-item"
+            style="animation-delay: 0.3s"
+          >
+            <i class="fas fa-info-circle mr-2 text-[#AAF1FF]"></i> About
+          </a>
+          <a
+            href="contact.html"
+            class="block px-3 py-3 text-[#EBFCFF] hover:bg-[#2BA3EC]/30 rounded-md animate-menu-item"
+            style="animation-delay: 0.4s"
+          >
+            <i class="fas fa-envelope mr-2 text-[#AAF1FF]"></i> Contact
+          </a>
+
+          <div class="pt-2 border-t border-[#2BA3EC]/30">
+            <div id="mobile-auth-buttons" class="space-y-2 mt-2">
+              <a
+                href="login.html"
+                class="block px-3 py-3 text-center text-[#0F214D] bg-[#EFEDCE] hover:bg-[#AAF1FF] rounded-md animate-menu-item"
+                style="animation-delay: 0.5s"
+              >
+                <i class="fas fa-sign-in-alt mr-2"></i> Login
+              </a>
+              <a
+                href="signup.html"
+                class="block px-3 py-3 text-center text-white btn-gradient hover:shadow-md rounded-md animate-menu-item"
+                style="animation-delay: 0.6s"
+              >
+                <i class="fas fa-user-plus mr-2"></i> Sign Up
+              </a>
+            </div>
+
+            <div id="mobile-user-profile" class="hidden space-y-2 mt-2">
+              <div
+                class="px-3 py-3 flex items-center animate-menu-item"
+                style="animation-delay: 0.5s"
+              >
+                <div
+                  class="w-8 h-8 rounded-full bg-[#2BA3EC] flex items-center justify-center text-white mr-3"
+                >
+                  <i class="fas fa-user"></i>
+                </div>
+                <span class="text-[#EBFCFF]">Derick boateng</span>
+              </div>
+              <a
+                href="#"
+                class="block px-3 py-3 text-[#EBFCFF] hover:bg-[#2BA3EC]/30 rounded-md animate-menu-item"
+                style="animation-delay: 0.6s"
+              >
+                <i class="fas fa-user mr-2 text-[#AAF1FF]"></i> Profile
+              </a>
+              <a
+                href="settings.html"
+                class="block px-3 py-3 text-[#EBFCFF] hover:bg-[#2BA3EC]/30 rounded-md animate-menu-item"
+                style="animation-delay: 0.7s"
+              >
+                <i class="fas fa-cog mr-2 text-[#AAF1FF]"></i> Settings
+              </a>
+              <a
+                href="index.html"
+                id="mobile-logout-btn"
+                class="block px-3 py-3 text-red-300 hover:bg-red-500/10 rounded-md animate-menu-item"
+                style="animation-delay: 0.8s"
+              >
+                <i class="fas fa-sign-out-alt mr-2"></i> Logout
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Login Section -->
+    <div
+      class="flex justify-center items-center min-h-screen bg-gray-100 pt-20"
+    >
+      <div
+        class="bg-white p-8 rounded-2xl shadow-lg w-full max-w-md relative overflow-hidden"
+      >
+        <!-- Decorative elements -->
+        <div
+          class="absolute -top-10 -right-10 w-20 h-20 bg-blue-200 rounded-full opacity-20"
+        ></div>
+        <div
+          class="absolute -bottom-10 -left-10 w-24 h-24 bg-blue-300 rounded-full opacity-20"
+        ></div>
+
+        <div class="relative z-10">
+          <div class="text-center mb-2">
+            <i
+              class="fas fa-user-astronaut text-4xl text-blue-600 floating"
+            ></i>
+          </div>
+          <h2 class="text-2xl font-bold text-center text-gray-800 mb-1">
+            Welcome Back!
+          </h2>
+          <p class="text-center text-gray-600 mb-6">
+            Ready to make your next winning prediction?
+          </p>
+
+          <form id="login-form" class="space-y-4">
+            <div>
+              <label class="block text-gray-700 font-medium">Email</label>
+              <input
+                type="email"
+                id="login-email"
+                required
+                class="mt-1 w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"
+                placeholder="your@email.com"
+              />
+            </div>
+            <div>
+              <label class="block text-gray-700 font-medium">Password</label>
+              <input
+                type="password"
+                id="login-password"
+                required
+                class="mt-1 w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"
+                placeholder="••••••••"
+              />
+            </div>
+            <button
+              type="submit"
+              id="login-button"
+              class="w-full btn-gradient text-white py-2 rounded-lg hover:shadow-md transition flex items-center justify-center"
+            >
+              <span id="button-text">Login</span>
+              <i
+                id="button-spinner"
+                class="fas fa-spinner fa-spin ml-2 hidden"
+              ></i>
+            </button>
+          </form>
+
+          <div
+            id="welcome-message"
+            class="hidden mt-6 p-4 rounded-lg bg-blue-50 border border-blue-200"
+          >
+            <div class="flex items-center">
+              <div id="user-badge" class="p-2 rounded-full mr-3">
+                <i id="badge-icon" class="fas fa-user text-white"></i>
+              </div>
+              <div>
+                <h3 id="welcome-text" class="welcome-message text-xl font-bold">
+                  Welcome back!
+                </h3>
+                <p id="redirect-message" class="text-sm text-gray-600 mt-1">
+                  Preparing your experience...
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <p
+            id="login-message"
+            class="text-center mt-3 font-semibold hidden"
+          ></p>
+
+          <p class="text-sm text-gray-600 text-center mt-4">
+            Don't have an account?
+            <a href="signup.html" class="text-blue-600 hover:underline"
+              >Sign up</a
+            >
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Supabase & Script -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+    <script>
+      const supabaseUrl = "https://sqbylpcudokzbolinkei.supabase.co";
+      const supabaseKey =
+        "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNxYnlscGN1ZG9remJvbGlua2VpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTEzOTQyMjIsImV4cCI6MjA2Njk3MDIyMn0.mXiV1lc7uxaNM3EioLDQ9CH9nYJY7dJvhiKbyJQRekU";
+      const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey);
+
+      // Mobile menu toggle
+      const mobileMenuButton = document.getElementById("mobile-menu-button");
+      const mobileMenu = document.getElementById("mobile-menu");
+
+      mobileMenuButton.addEventListener("click", () => {
+        mobileMenu.classList.toggle("hidden");
+      });
+
+      // Fun welcome messages
+      const regularUserMessages = [
+        "Game on! Let's find some winners!",
+        "Your prediction powers await!",
+        "The odds are in your favor today!",
+        "Ready to beat the bookies?",
+        "Let's make some smart bets!",
+        "Your winning streak starts now!",
+        "Time to outsmart the market!",
+      ];
+
+      const adminMessages = [
+        "All systems operational, Captain!",
+        "The throne awaits your command!",
+        "Predictions engine at your service!",
+        "Welcome to the control center!",
+        "The house always wins... with you in charge!",
+        "Admin privileges activated!",
+        "System override granted!",
+      ];
+
+      function createConfetti() {
+        const colors = ["#2BA3EC", "#0b5fb0", "#FFD700", "#4ADE80", "#EFEDCE"];
+        const container = document.querySelector(".relative.z-10");
+
+        for (let i = 0; i < 50; i++) {
+          const confetti = document.createElement("div");
+          confetti.className = "confetti";
+          confetti.style.left = Math.random() * 100 + "%";
+          confetti.style.top = -10 + "px";
+          confetti.style.backgroundColor =
+            colors[Math.floor(Math.random() * colors.length)];
+          confetti.style.width = Math.random() * 8 + 6 + "px";
+          confetti.style.height = Math.random() * 8 + 6 + "px";
+          confetti.style.animationDuration = Math.random() * 2 + 2 + "s";
+          confetti.style.animationDelay = Math.random() * 0.5 + "s";
+          container.appendChild(confetti);
+
+          setTimeout(() => {
+            confetti.remove();
+          }, 3000);
+        }
+      }
+
+      document
+        .getElementById("login-form")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const email = document.getElementById("login-email").value;
+          const password = document.getElementById("login-password").value;
+          const loginButton = document.getElementById("login-button");
+          const buttonText = document.getElementById("button-text");
+          const buttonSpinner = document.getElementById("button-spinner");
+          const welcomeDiv = document.getElementById("welcome-message");
+          const userBadge = document.getElementById("user-badge");
+          const badgeIcon = document.getElementById("badge-icon");
+          const welcomeText = document.getElementById("welcome-text");
+          const redirectMessage = document.getElementById("redirect-message");
+          const msg = document.getElementById("login-message");
+
+          // Show loading state
+          loginButton.disabled = true;
+          buttonText.textContent = "Authenticating...";
+          buttonSpinner.classList.remove("hidden");
+          msg.classList.add("hidden");
+          welcomeDiv.classList.add("hidden");
+
+          try {
+            const { data, error } =
+              await supabaseClient.auth.signInWithPassword({
+                email: email,
+                password: password,
+              });
+
+            if (error) {
+              throw error;
+            }
+
+            // Check if user is admin
+            const isAdmin = await checkAdminStatus(data.user.id);
+
+            // Set appropriate welcome message and styling
+            if (isAdmin) {
+              userBadge.className = "admin-badge p-2 rounded-full mr-3";
+              badgeIcon.className = "fas fa-crown text-white";
+              welcomeText.textContent =
+                adminMessages[Math.floor(Math.random() * adminMessages.length)];
+              redirectMessage.textContent = "Preparing your command center...";
+              createConfetti();
+            } else {
+              userBadge.className = "player-badge p-2 rounded-full mr-3";
+              badgeIcon.className = "fas fa-trophy text-white";
+              welcomeText.textContent =
+                regularUserMessages[
+                  Math.floor(Math.random() * regularUserMessages.length)
+                ];
+              redirectMessage.textContent = "Taking you to the predictions...";
+            }
+
+            // Show welcome message
+            welcomeDiv.classList.remove("hidden");
+            msg.textContent = "";
+            msg.classList.add("hidden");
+
+            // Update auth UI
+            updateAuthUI(true, data.user.email || "User");
+
+            // Redirect after delay
+            setTimeout(
+              () => {
+                window.location.href = isAdmin
+                  ? "admin/index.html"
+                  : "predictions.html";
+              },
+              isAdmin ? 2500 : 1500
+            );
+          } catch (error) {
+            msg.textContent = error.message;
+            msg.classList.replace("text-green-600", "text-red-600");
+            msg.classList.remove("hidden");
+            welcomeDiv.classList.add("hidden");
+          } finally {
+            // Reset button state
+            loginButton.disabled = false;
+            buttonText.textContent = "Login";
+            buttonSpinner.classList.add("hidden");
+          }
+        });
+
+      // Function to check if user is admin
+      async function checkAdminStatus(userId) {
+        try {
+          // Option 1: Check user_metadata
+          const {
+            data: { user },
+          } = await supabaseClient.auth.getUser();
+          if (user?.user_metadata?.role === "admin") return true;
+
+          // Option 2: Check profiles table
+          const { data: profileData, error } = await supabaseClient
+            .from("profiles")
+            .select("is_admin")
+            .eq("id", userId)
+            .single();
+
+          if (!error && profileData?.is_admin) return true;
+
+          return false;
+        } catch (error) {
+          console.error("Error checking admin status:", error);
+          return false;
+        }
+      }
+
+      // Auth state management
+      function updateAuthUI(isLoggedIn, username = "") {
+        const authButtons = document.getElementById("auth-buttons");
+        const userProfile = document.getElementById("user-profile");
+        const mobileAuthButtons = document.getElementById(
+          "mobile-auth-buttons"
+        );
+        const mobileUserProfile = document.getElementById(
+          "mobile-user-profile"
+        );
+        const usernameElements = document.querySelectorAll(
+          "#user-profile span, #mobile-user-profile span"
+        );
+
+        if (isLoggedIn) {
+          authButtons.classList.add("hidden");
+          userProfile.classList.remove("hidden");
+          mobileAuthButtons.classList.add("hidden");
+          mobileUserProfile.classList.remove("hidden");
+
+          // Update username in both desktop and mobile views
+          usernameElements.forEach((el) => {
+            el.textContent = username.split(" ")[0] || "User";
+          });
+        } else {
+          authButtons.classList.remove("hidden");
+          userProfile.classList.add("hidden");
+          mobileAuthButtons.classList.remove("hidden");
+          mobileUserProfile.classList.add("hidden");
+        }
+      }
+
+      // Initialize auth state
+      async function initAuthState() {
+        const {
+          data: { user },
+        } = await supabaseClient.auth.getUser();
+        if (user) {
+          updateAuthUI(true, user.email);
+        }
+      }
+
+      // Logout functionality
+      document
+        .getElementById("logout-btn")
+        ?.addEventListener("click", async (e) => {
+          e.preventDefault();
+          await supabaseClient.auth.signOut();
+          updateAuthUI(false);
+          window.location.href = "index.html";
+        });
+
+      document
+        .getElementById("mobile-logout-btn")
+        ?.addEventListener("click", async (e) => {
+          e.preventDefault();
+          await supabaseClient.auth.signOut();
+          updateAuthUI(false);
+          mobileMenu.classList.add("hidden");
+          window.location.href = "index.html";
+        });
+
+      // Initialize
+      initAuthState();
+    </script>
+  </body>
+</html>

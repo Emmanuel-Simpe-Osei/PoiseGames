@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PoiseGames - Settings</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --primary: #3a86ff;
+        --primary-dark: #2667cc;
+        --secondary: #8338ec;
+        --light: #f8f9fa;
+        --dark: #212529;
+        --success: #06d6a0;
+        --danger: #ef476f;
+        --warning: #ffd166;
+        --sidebar-width: 250px;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        transition: all 0.3s ease;
+      }
+
+      body {
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+        background-color: #f5f7fb;
+        color: var(--dark);
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      .app-container {
+        display: flex;
+        min-height: 100vh;
+      }
+
+      .header {
+        background: white;
+        color: var(--dark);
+        padding: 1rem 1.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        width: 100%;
+      }
+
+      .menu-toggle {
+        background: none;
+        border: none;
+        color: var(--dark);
+        font-size: 1.5rem;
+        cursor: pointer;
+        display: none;
+      }
+
+      .sidebar {
+        width: var(--sidebar-width);
+        height: 100vh;
+        background: white;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 1000;
+        border-right: 1px solid rgba(0, 0, 0, 0.05);
+        overflow-y: auto;
+      }
+
+      .sidebar-header {
+        padding: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+      }
+
+      .sidebar-header h3 {
+        color: var(--primary);
+        font-weight: 600;
+      }
+
+      .sidebar-nav {
+        padding: 1rem 0;
+      }
+
+      .sidebar-nav a {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: var(--dark);
+        padding: 0.8rem 1.5rem;
+        text-decoration: none;
+        font-weight: 500;
+        transition: all 0.3s;
+      }
+
+      .sidebar-nav a:hover {
+        background: rgba(58, 134, 255, 0.1);
+        color: var(--primary);
+      }
+
+      .sidebar-nav a.active {
+        background: rgba(58, 134, 255, 0.15);
+        color: var(--primary);
+      }
+
+      .sidebar-nav a i {
+        width: 24px;
+        text-align: center;
+        color: var(--primary);
+      }
+
+      .main-content {
+        flex: 1;
+        padding: 1.5rem;
+        margin-left: var(--sidebar-width);
+        width: calc(100% - var(--sidebar-width));
+        max-width: 1200px;
+      }
+
+      .settings-section {
+        background: white;
+        border-radius: 12px;
+        padding: 2rem;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        border: 1px solid rgba(0, 0, 0, 0.05);
+        margin-bottom: 2rem;
+      }
+
+      .settings-section h2 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: var(--dark);
+        margin-bottom: 1.5rem;
+      }
+
+      .form-group {
+        margin-bottom: 1.5rem;
+      }
+
+      .form-group label {
+        display: block;
+        font-weight: 500;
+        margin-bottom: 0.5rem;
+        color: #64748b;
+      }
+
+      .form-group input {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        border: 1px solid rgba(0, 0, 0, 0.1);
+        border-radius: 8px;
+        font-size: 1rem;
+        outline: none;
+        transition: border-color 0.3s;
+      }
+
+      .form-group input:focus {
+        border-color: var(--primary);
+      }
+
+      .save-btn {
+        background: var(--primary);
+        color: white;
+        border: none;
+        padding: 0.75rem 1.5rem;
+        border-radius: 8px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background 0.3s;
+      }
+
+      .save-btn:hover {
+        background: var(--primary-dark);
+      }
+
+      .save-btn:disabled {
+        background: #ccc;
+        cursor: not-allowed;
+      }
+
+      @media (max-width: 768px) {
+        .sidebar {
+          transform: translateX(-100%);
+          transition: transform 0.3s ease;
+        }
+
+        .sidebar.open {
+          transform: translateX(0);
+        }
+
+        .main-content {
+          margin-left: 0;
+          width: 100%;
+        }
+
+        .menu-toggle {
+          display: block;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app-container">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <i class="fas fa-chart-line"></i>
+          <h3>PoiseGames</h3>
+        </div>
+        <nav class="sidebar-nav">
+          <a href="index.html">
+            <i class="fas fa-tachometer-alt"></i>
+            Dashboard
+          </a>
+          <a href="predictions.html">
+            <i class="fas fa-bullseye"></i>
+            Predictions
+          </a>
+          <a href="users.html">
+            <i class="fas fa-users"></i>
+            Users
+          </a>
+          <a href="../index.html">
+            <i class="fas fa-wallet"></i>
+            Go to website
+          </a>
+          <a href="settings.html" class="active">
+            <i class="fas fa-cog"></i>
+            Settings
+          </a>
+          <a href="#" onclick="window.logout(event)">
+            <i class="fas fa-sign-out-alt"></i>
+            Logout
+          </a>
+        </nav>
+      </aside>
+
+      <div class="content-wrapper">
+        <header class="header">
+          <button class="menu-toggle" id="menuToggle">
+            <i class="fas fa-bars"></i>
+          </button>
+          <h1>Settings</h1>
+          <div class="user-avatar">
+            <i class="fas fa-user-circle"></i>
+          </div>
+        </header>
+
+        <main class="main-content">
+          <!-- Admin Profile Settings -->
+          <div class="settings-section">
+            <h2>Admin Profile</h2>
+            <form id="profileForm">
+              <div class="form-group">
+                <label for="email">Email Address</label>
+                <input
+                  type="email"
+                  id="email"
+                  placeholder="Loading..."
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="password"
+                  >New Password (leave blank to keep current)</label
+                >
+                <input
+                  type="password"
+                  id="password"
+                  placeholder="Enter new password"
+                />
+              </div>
+              <div class="form-group">
+                <label for="confirmPassword">Confirm New Password</label>
+                <input
+                  type="password"
+                  id="confirmPassword"
+                  placeholder="Confirm new password"
+                />
+              </div>
+              <button type="submit" class="save-btn" disabled>
+                Save Changes
+              </button>
+            </form>
+          </div>
+
+          <!-- Site Settings -->
+          <div class="settings-section">
+            <h2>Site Settings</h2>
+            <form id="siteForm">
+              <div class="form-group">
+                <label for="siteName">Site Name</label>
+                <input
+                  type="text"
+                  id="siteName"
+                  placeholder="PoiseGames"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="siteLogo">Site Logo URL</label>
+                <input
+                  type="url"
+                  id="siteLogo"
+                  placeholder="https://example.com/logo.png"
+                />
+              </div>
+              <div class="form-group">
+                <label for="maintenanceMode">Maintenance Mode</label>
+                <input type="checkbox" id="maintenanceMode" />
+              </div>
+              <button type="submit" class="save-btn" disabled>
+                Save Changes
+              </button>
+            </form>
+          </div>
+
+          <!-- Payment Settings -->
+          <div class="settings-section">
+            <h2>Payment Settings</h2>
+            <form id="paymentForm">
+              <div class="form-group">
+                <label for="paystackKey">Paystack Public Key</label>
+                <input type="text" id="paystackKey" placeholder="pk_test_..." />
+              </div>
+              <div class="form-group">
+                <label for="currency">Currency</label>
+                <select id="currency">
+                  <option value="GHS">GHS (Ghanaian Cedi)</option>
+                  <option value="USD">USD</option>
+                  <option value="EUR">EUR</option>
+                </select>
+              </div>
+              <button type="submit" class="save-btn" disabled>
+                Save Changes
+              </button>
+            </form>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script type="module">
+      // Initialize Supabase
+      const supabaseUrl = "https://sqbylpcudokzbolinkei.supabase.co";
+      const supabaseKey =
+        "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNxYnlscGN1ZG9remJvbGlua2VpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTEzOTQyMjIsImV4cCI6MjA2Njk3MDIyMn0.mXiV1lc7uxaNM3EioLDQ9CH9nYJY7dJvhiKbyJQRekU";
+      const supabase = window.supabase.createClient(supabaseUrl, supabaseKey);
+
+      // Make logout function globally accessible
+      window.logout = async function logout(event) {
+        event.preventDefault(); // Prevent default link behavior (reload)
+        try {
+          console.log("Attempting to sign out...");
+          const { error } = await supabase.auth.signOut();
+          if (error) {
+            if (error.message.includes("not authenticated")) {
+              alert("You are already logged out.");
+            } else {
+              throw error;
+            }
+          } else {
+            alert("Logged out successfully. Redirecting to login...");
+            window.location.href = "../login.html";
+          }
+        } catch (error) {
+          console.error("Logout error:", error);
+          alert("Failed to logout: " + (error.message || "Please try again."));
+        }
+      };
+
+      // Mobile sidebar toggle
+      document
+        .getElementById("menuToggle")
+        .addEventListener("click", function () {
+          document.getElementById("sidebar").classList.toggle("open");
+        });
+
+      // Fetch admin profile data
+      async function fetchProfile() {
+        try {
+          const {
+            data: { user },
+          } = await supabase.auth.getUser();
+          if (!user) throw new Error("No user logged in");
+          document.getElementById("email").value = user.email || "";
+        } catch (error) {
+          console.error("Error fetching profile:", error);
+          alert("Failed to load profile. Please log in.");
+          window.location.href = "../login.html";
+        }
+      }
+
+      // Handle profile form submit
+      document
+        .getElementById("profileForm")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const button = e.target.querySelector('button[type="submit"]');
+          button.disabled = true;
+          button.textContent = "Saving...";
+
+          try {
+            const email = document.getElementById("email").value;
+            const password = document.getElementById("password").value;
+            const confirmPassword =
+              document.getElementById("confirmPassword").value;
+
+            if (password && password !== confirmPassword) {
+              alert("Passwords do not match");
+              return;
+            }
+
+            const updates = { email };
+            if (password) updates.password = password;
+
+            const { data, error } = await supabase.auth.updateUser(updates);
+            if (error) {
+              throw new Error(error.message || "Failed to update profile");
+            }
+
+            alert(
+              "Profile updated successfully. " +
+                (email !== data.user.email
+                  ? "Please verify your new email."
+                  : "")
+            );
+          } catch (error) {
+            console.error("Error updating profile:", error);
+            alert("Failed to update profile: " + error.message);
+          } finally {
+            button.disabled = false;
+            button.textContent = "Save Changes";
+          }
+        });
+
+      // Fetch site settings
+      async function fetchSiteSettings() {
+        try {
+          const { data, error } = await supabase.from("settings").select("*");
+          if (error && error.status === 403) {
+            throw new Error(
+              "Access denied. Ensure you are logged in as an admin."
+            );
+          } else if (error) throw error;
+
+          data.forEach((setting) => {
+            switch (setting.key) {
+              case "site_name":
+                document.getElementById("siteName").value =
+                  setting.value || "PoiseGames";
+                break;
+              case "site_logo":
+                document.getElementById("siteLogo").value = setting.value || "";
+                break;
+              case "maintenance_mode":
+                document.getElementById("maintenanceMode").checked =
+                  setting.value === "true";
+                break;
+            }
+          });
+        } catch (error) {
+          console.error("Error fetching site settings:", error);
+          alert("Failed to load site settings: " + error.message);
+        }
+      }
+
+      // Handle site form submit
+      document
+        .getElementById("siteForm")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const button = e.target.querySelector('button[type="submit"]');
+          button.disabled = true;
+          button.textContent = "Saving...";
+
+          try {
+            const siteName = document.getElementById("siteName").value;
+            const siteLogo = document.getElementById("siteLogo").value;
+            const maintenanceMode =
+              document.getElementById("maintenanceMode").checked;
+
+            const updates = [
+              { key: "site_name", value: siteName },
+              { key: "site_logo", value: siteLogo },
+              { key: "maintenance_mode", value: maintenanceMode.toString() },
+            ];
+
+            for (const update of updates) {
+              const { data: existing } = await supabase
+                .from("settings")
+                .select("id")
+                .eq("key", update.key)
+                .single();
+
+              if (existing) {
+                await supabase
+                  .from("settings")
+                  .update({ value: update.value })
+                  .eq("key", update.key);
+              } else {
+                await supabase.from("settings").insert(update);
+              }
+            }
+
+            alert("Site settings updated successfully");
+          } catch (error) {
+            console.error("Error updating site settings:", error);
+            alert("Failed to update site settings");
+          } finally {
+            button.disabled = false;
+            button.textContent = "Save Changes";
+          }
+        });
+
+      // Fetch payment settings
+      async function fetchPaymentSettings() {
+        try {
+          const { data, error } = await supabase
+            .from("settings")
+            .select("*")
+            .in("key", ["paystack_key", "currency"]);
+          if (error && error.status === 403) {
+            throw new Error(
+              "Access denied. Ensure you are logged in as an admin."
+            );
+          } else if (error) throw error;
+
+          data.forEach((setting) => {
+            switch (setting.key) {
+              case "paystack_key":
+                document.getElementById("paystackKey").value =
+                  setting.value || "";
+                break;
+              case "currency":
+                document.getElementById("currency").value =
+                  setting.value || "GHS";
+                break;
+            }
+          });
+        } catch (error) {
+          console.error("Error fetching payment settings:", error);
+          alert("Failed to load payment settings: " + error.message);
+        }
+      }
+
+      // Handle payment form submit
+      document
+        .getElementById("paymentForm")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const button = e.target.querySelector('button[type="submit"]');
+          button.disabled = true;
+          button.textContent = "Saving...";
+
+          try {
+            const paystackKey = document.getElementById("paystackKey").value;
+            const currency = document.getElementById("currency").value;
+
+            const updates = [
+              { key: "paystack_key", value: paystackKey },
+              { key: "currency", value: currency },
+            ];
+
+            for (const update of updates) {
+              const { data: existing } = await supabase
+                .from("settings")
+                .select("id")
+                .eq("key", update.key)
+                .single();
+
+              if (existing) {
+                await supabase
+                  .from("settings")
+                  .update({ value: update.value })
+                  .eq("key", update.key);
+              } else {
+                await supabase.from("settings").insert(update);
+              }
+            }
+
+            alert("Payment settings updated successfully");
+          } catch (error) {
+            console.error("Error updating payment settings:", error);
+            alert("Failed to update payment settings");
+          } finally {
+            button.disabled = false;
+            button.textContent = "Save Changes";
+          }
+        });
+
+      // Initialize the page
+      document.addEventListener("DOMContentLoaded", async () => {
+        // Check if user is authenticated
+        const {
+          data: { user },
+        } = await supabase.auth.getUser();
+        console.log("Authenticated user:", user);
+        if (!user) {
+          window.location.href = "../login.html";
+          return;
+        }
+
+        // Verify admin role from admins table
+        try {
+          const { data: adminCheck, error } = await supabase
+            .from("admins")
+            .select("role")
+            .eq("id", user.id)
+            .single();
+          console.log("Admin check result:", adminCheck, "Error:", error);
+          if (error) {
+            if (error.code === "PGRST116") {
+              // Multiple rows or no rows
+              throw new Error(
+                "Admin record not found or duplicated for user ID: " + user.id
+              );
+            }
+            throw error;
+          }
+          if (!adminCheck || adminCheck.role !== "admin") {
+            alert("Access denied. Only admins can view settings.");
+            window.location.href = "../login.html";
+            return;
+          }
+        } catch (error) {
+          console.error("Error checking admin role:", error);
+          alert("Failed to verify admin access: " + error.message);
+          window.location.href = "../login.html";
+          return;
+        }
+
+        // Load settings data
+        await fetchProfile();
+        await fetchSiteSettings();
+        await fetchPaymentSettings();
+      });
+    </script>
+  </body>
+</html>

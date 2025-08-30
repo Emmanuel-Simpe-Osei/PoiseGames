@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PoiseGames - Premium Betting Insights</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://js.paystack.co/v1/inline.js"></script>
+    <style>
+      :root {
+        --primary: #1e40af;
+        --primary-dark: #1e1b4b;
+        --secondary: #3b82f6;
+        --light: #e5e7eb;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+      }
+
+      .nav-gradient {
+        background: linear-gradient(
+          135deg,
+          var(--primary) 0%,
+          var(--primary-dark) 100%
+        );
+      }
+      .btn-gradient {
+        background: linear-gradient(
+          135deg,
+          var(--secondary) 0%,
+          var(--primary) 100%
+        );
+      }
+      .btn-gradient:hover {
+        background: linear-gradient(
+          135deg,
+          var(--primary) 0%,
+          var(--secondary) 100%
+        );
+      }
+
+      .underline-animation {
+        position: relative;
+      }
+      .underline-animation:after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: -4px;
+        left: 0;
+        background-color: var(--secondary);
+        transition: width 0.3s;
+      }
+      .underline-animation:hover:after {
+        width: 100%;
+      }
+
+      .mobile-menu {
+        background: linear-gradient(
+          135deg,
+          var(--primary) 0%,
+          var(--primary-dark) 100%
+        );
+      }
+      .prediction-card {
+        transition: all 0.3s ease;
+        transform: translateY(0);
+      }
+      .prediction-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      }
+
+      .status-badge {
+        padding: 4px 12px;
+        border-radius: 12px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+      }
+      .status-pending {
+        background-color: #fef3c7;
+        color: #92400e;
+      }
+      .status-won {
+        background-color: #d1fae5;
+        color: #065f46;
+      }
+      .status-lost {
+        background-color: #fee2e2;
+        color: #b91c24;
+      }
+
+      .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: rgba(0, 0, 0, 0.5);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s ease;
+      }
+      .modal-overlay.active {
+        opacity: 1;
+        pointer-events: all;
+      }
+      .modal-content {
+        background: white;
+        padding: 2rem;
+        border-radius: 0.5rem;
+        width: 90%;
+        max-width: 500px;
+        transform: translateY(20px);
+        transition: transform 0.3s ease;
+      }
+      .modal-overlay.active .modal-content {
+        transform: translateY(0);
+      }
+
+      .order-confirmation {
+        max-width: 600px;
+        width: 90%;
+        background: white;
+        border-radius: 0.5rem;
+        overflow: hidden;
+      }
+      .order-header {
+        background: linear-gradient(
+          135deg,
+          var(--primary) 0%,
+          var(--primary-dark) 100%
+        );
+        color: white;
+        padding: 1.5rem;
+        text-align: center;
+      }
+      .order-body {
+        padding: 1.5rem;
+      }
+      .code-box {
+        background: var(--light);
+        border: 2px dashed var(--secondary);
+        border-radius: 8px;
+        padding: 1rem;
+        margin: 1rem 0;
+        text-align: center;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      .fade-in {
+        animation: fadeIn 0.5s ease forwards;
+      }
+
+      .alert {
+        position: fixed;
+        top: 1rem;
+        right: 1rem;
+        padding: 1rem;
+        border-radius: 0.5rem;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        z-index: 1000;
+        display: flex;
+        align-items: center;
+        max-width: 400px;
+        transform: translateX(120%);
+        transition: transform 0.3s ease;
+      }
+      .alert.show {
+        transform: translateX(0);
+      }
+      .alert-success {
+        background-color: #d1fae5;
+        color: #065f46;
+      }
+      .alert-error {
+        background-color: #fee2e2;
+        color: #b91c24;
+      }
+      .alert-warning {
+        background-color: #fef3c7;
+        color: #92400e;
+      }
+      .alert-betting {
+        background-color: var(--primary-dark);
+        color: white;
+        border-left: 4px solid var(--secondary);
+      }
+
+      @keyframes confetti {
+        0% {
+          transform: translateY(0) rotate(0deg);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-100vh) rotate(360deg);
+          opacity: 0;
+        }
+      }
+      .confetti {
+        position: fixed;
+        width: 10px;
+        height: 10px;
+        background-color: var(--secondary);
+        animation: confetti 3s ease-out forwards;
+        z-index: 9999;
+      }
+
+      .loading-spinner {
+        border: 4px solid rgba(0, 0, 0, 0.1);
+        border-radius: 50%;
+        border-top: 4px solid var(--secondary);
+        width: 40px;
+        height: 40px;
+        animation: spin 1s linear infinite;
+      }
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-light min-h-screen">
+    <!-- Navbar -->
+    <nav class="nav-gradient shadow-lg fixed w-full top-0 z-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-20">
+          <div class="flex-shrink-0 flex items-center">
+            <a href="index.html" class="flex items-center">
+              <div class="bg-secondary p-2 rounded-lg">
+                <i class="fas fa-futbol text-white text-xl"></i>
+              </div>
+              <span class="ml-3 text-white text-2xl font-bold">
+                Poise<span class="text-blue-200">Games</span>
+              </span>
+            </a>
+          </div>
+
+          <div class="hidden md:flex items-center space-x-6">
+            <div class="flex items-center space-x-8">
+              <a
+                href="index.html"
+                class="text-white hover:text-blue-200 underline-animation font-medium"
+              >
+                <i class="fas fa-home mr-1"></i> Home
+              </a>
+              <a
+                href="predictions.html"
+                class="text-white hover:text-blue-200 underline-animation font-medium"
+              >
+                <i class="fas fa-trophy mr-1"></i> Predictions
+              </a>
+              <a
+                href="leagues.html"
+                class="text-white hover:text-blue-200 underline-animation font-medium"
+              >
+                <i class="fas fa-list-ol mr-1"></i> Leagues
+              </a>
+              <a
+                href="about.html"
+                class="text-white hover:text-blue-200 underline-animation font-medium"
+              >
+                <i class="fas fa-info-circle mr-1"></i> About
+              </a>
+            </div>
+
+            <div
+              id="auth-section"
+              class="ml-6 flex items-center space-x-4"
+            ></div>
+          </div>
+
+          <div class="md:hidden flex items-center">
+            <button
+              id="mobile-menu-button"
+              class="text-white hover:text-blue-200 focus:outline-none"
+            >
+              <i class="fas fa-bars text-xl"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="mobile-menu" class="mobile-menu md:hidden hidden pb-4">
+        <div class="px-4 pt-2 space-y-2">
+          <a
+            href="index.html"
+            class="block px-3 py-3 text-white hover:bg-blue-500/20 rounded-md"
+          >
+            <i class="fas fa-home mr-2 text-blue-200"></i> Home
+          </a>
+          <a
+            href="predictions.html"
+            class="block px-3 py-3 text-white hover:bg-blue-500/20 rounded-md"
+          >
+            <i class="fas fa-trophy mr-2 text-blue-200"></i> Predictions
+          </a>
+          <a
+            href="leagues.html"
+            class="block px-3 py-3 text-white hover:bg-blue-500/20 rounded-md"
+          >
+            <i class="fas fa-list-ol mr-2 text-blue-200"></i> Leagues
+          </a>
+          <a
+            href="about.html"
+            class="block px-3 py-3 text-white hover:bg-blue-500/20 rounded-md"
+          >
+            <i class="fas fa-info-circle mr-2 text-blue-200"></i> About
+          </a>
+          <div class="pt-2 border-t border-blue-500/30">
+            <div id="mobile-auth-section" class="space-y-2 mt-2"></div>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="pt-24 pb-12 px-4 max-w-7xl mx-auto">
+      <section class="text-center mb-8 md:mb-12">
+        <h1 class="text-3xl md:text-4xl font-bold text-primary-dark mb-2">
+          <span id="greeting-text">Premium Betting Insights</span>
+        </h1>
+        <p class="text-lg text-gray-600" id="subtitle-text">
+          Today's best predictions
+        </p>
+      </section>
+
+      <!-- Predictions Grid -->
+      <section
+        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8"
+      >
+        <!-- FREE ODDS Card -->
+        <div
+          class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all prediction-card"
+        >
+          <div
+            class="bg-gradient-to-r from-primary to-primary-dark p-6 text-white"
+          >
+            <div class="flex justify-between items-center">
+              <div>
+                <h3 class="text-xl font-semibold">Free Predictions</h3>
+                <p class="text-sm opacity-90">Daily free predictions</p>
+              </div>
+              <i class="fas fa-gift text-2xl opacity-80"></i>
+            </div>
+          </div>
+          <div class="p-6">
+            <ul id="free-predictions-list" class="space-y-4">
+              <li class="text-center py-8 text-gray-400">
+                <div class="loading-spinner mx-auto mb-2"></div>
+                <p>Loading predictions...</p>
+              </li>
+            </ul>
+          </div>
+          <div class="p-4 border-t border-gray-100">
+            <button
+              id="free-prediction-button"
+              class="w-full py-3 btn-gradient text-white font-semibold rounded-lg hover:shadow-md transition flex items-center justify-center gap-2"
+            >
+              <i class="fas fa-eye"></i> View Booking Code
+            </button>
+          </div>
+        </div>
+
+        <!-- VIP ODDS Card -->
+        <div
+          class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all prediction-card"
+        >
+          <div
+            class="bg-gradient-to-r from-primary to-primary-dark p-6 text-white"
+          >
+            <div class="flex justify-between items-center">
+              <div>
+                <h3 class="text-xl font-semibold">VIP Predictions</h3>
+                <p class="text-sm opacity-90">
+                  Premium high-accuracy predictions
+                </p>
+              </div>
+              <i class="fas fa-crown text-2xl opacity-80"></i>
+            </div>
+          </div>
+          <div class="p-6">
+            <ul id="vip-predictions-list" class="space-y-4">
+              <li class="text-center py-8 text-gray-400">
+                <div class="loading-spinner mx-auto mb-2"></div>
+                <p>Loading predictions...</p>
+              </li>
+            </ul>
+          </div>
+          <div class="p-4 border-t border-gray-100">
+            <button
+              id="vip-prediction-button"
+              class="w-full py-3 btn-gradient text-white font-semibold rounded-lg hover:shadow-md transition flex items-center justify-center gap-2"
+            >
+              <i class="fas fa-lock-open"></i> Unlock Booking Code
+            </button>
+          </div>
+        </div>
+
+        <!-- CORRECT SCORE Card -->
+        <div
+          class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all prediction-card"
+        >
+          <div
+            class="bg-gradient-to-r from-primary to-primary-dark p-6 text-white"
+          >
+            <div class="flex justify-between items-center">
+              <div>
+                <h3 class="text-xl font-semibold">Correct Score</h3>
+                <p class="text-sm opacity-90">Exact scoreline predictions</p>
+              </div>
+              <i class="fas fa-bullseye text-2xl opacity-80"></i>
+            </div>
+          </div>
+          <div class="p-6">
+            <ul id="correct-score-predictions-list" class="space-y-4">
+              <li class="text-center py-8 text-gray-400">
+                <div class="loading-spinner mx-auto mb-2"></div>
+                <p>Loading predictions...</p>
+              </li>
+            </ul>
+          </div>
+          <div class="p-4 border-t border-gray-100">
+            <button
+              id="correct-score-button"
+              class="w-full py-3 btn-gradient text-white font-semibold rounded-lg hover:shadow-md transition flex items-center justify-center gap-2"
+            >
+              <i class="fas fa-search"></i> Get Booking Code
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- History Section -->
+      <section class="mt-12" id="history-section">
+        <h2 class="text-2xl font-bold text-primary-dark mb-4">
+          Prediction History
+        </h2>
+        <div class="bg-white rounded-xl shadow-lg p-6">
+          <ul id="history-predictions-list" class="space-y-4">
+            <li class="text-center py-8 text-gray-400">
+              <p>No completed predictions yet</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Order Confirmation Modal -->
+      <div id="orderConfirmationModal" class="modal-overlay">
+        <div class="order-confirmation">
+          <div class="order-header" id="orderHeader">
+            <!-- Dynamically updated in JavaScript -->
+          </div>
+
+          <div class="order-body">
+            <div class="bg-light p-4 rounded-lg mb-4">
+              <h4
+                class="font-bold text-primary-dark mb-2"
+                id="predictionTitle"
+              ></h4>
+              <p class="text-gray-600 text-sm" id="predictionDetails"></p>
+            </div>
+
+            <div class="code-box">
+              <p class="text-sm text-gray-500 mb-2">Your booking code:</p>
+              <p
+                id="bookingCode"
+                class="text-2xl font-bold text-primary tracking-wider mb-4"
+              ></p>
+              <button
+                id="copyButton"
+                class="w-full py-3 bg-blue-100 text-primary-dark rounded-lg hover:bg-secondary hover:text-white transition flex items-center justify-center gap-2"
+              >
+                <i class="fas fa-copy"></i> Copy Booking Code
+              </button>
+            </div>
+
+            <div id="redirectPrompt" class="hidden mt-4">
+              <div class="bg-blue-50 p-4 rounded-lg mb-4">
+                <p class="font-bold text-primary-dark">🚀 Code Copied!</p>
+                <p class="text-sm">Ready to place your bet?</p>
+              </div>
+
+              <button
+                onclick="window.open('https://sportybet.com', '_blank')"
+                class="w-full py-3 btn-gradient text-white rounded-lg hover:shadow-md transition flex items-center justify-center gap-2"
+              >
+                <i class="fas fa-external-link-alt"></i> Go to SportyBet Now
+              </button>
+
+              <button
+                onclick="closeOrderModal()"
+                class="w-full mt-2 py-2 text-primary-dark rounded-lg hover:bg-gray-100 transition"
+              >
+                Continue Browsing
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Login Required Modal -->
+      <div id="loginModal" class="modal-overlay">
+        <div class="modal-content">
+          <h3 class="text-xl font-semibold text-primary mb-4">
+            <i class="fas fa-sign-in-alt mr-2"></i> Login Required
+          </h3>
+          <div class="mb-6">
+            <p class="text-gray-600">
+              Please log in to access premium betting insights and booking
+              codes.
+            </p>
+          </div>
+          <div class="flex flex-col space-y-3">
+            <a
+              href="login.html"
+              class="px-6 py-3 bg-primary text-white rounded-lg hover:bg-secondary transition text-center"
+            >
+              <i class="fas fa-sign-in-alt mr-2"></i> Login
+            </a>
+            <a
+              href="signup.html"
+              class="px-6 py-3 btn-gradient text-white rounded-lg hover:shadow-md transition text-center"
+            >
+              <i class="fas fa-user-plus mr-2"></i> Create Account
+            </a>
+            <button
+              onclick="closeLoginModal()"
+              class="px-6 py-3 bg-gray-200 text-gray-600 rounded-lg hover:bg-gray-300 transition"
+            >
+              Maybe Later
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Loading Overlay -->
+      <div
+        id="loading-overlay"
+        class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden"
+      >
+        <div class="bg-white p-8 rounded-lg shadow-xl text-center">
+          <div class="loading-spinner mx-auto mb-4"></div>
+          <p class="text-lg font-medium">Loading predictions...</p>
+        </div>
+      </div>
+    </main>
+
+    <!-- Alert Container -->
+    <div id="alert-container" class="fixed top-4 right-4 z-50"></div>
+
+    <!-- Supabase Integration -->
+    <script type="module">
+      import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+      // Initialize Supabase
+      const supabase = createClient(
+        "https://sqbylpcudokzbolinkei.supabase.co",
+        "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNxYnlscGN1ZG9remJvbGlua2VpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTEzOTQyMjIsImV4cCI6MjA2Njk3MDIyMn0.mXiV1lc7uxaNM3EioLDQ9CH9nYJY7dJvhiKbyJQRekU"
+      );
+
+      // Global variables
+      let currentUser = null;
+      let activePredictions = [];
+      let historyPredictions = [];
+      let paymentInProgress = false;
+
+      // Define Paystack public key (replace with your actual key)
+      const PAYSTACK_PUBLIC_KEY =
+        "pk_test_cfb31ac7d71733fcaf206583da08c62d3bb7c100"; // Replace with actual key
+
+      // ================== AUTHENTICATION FUNCTIONS ==================
+      async function ensureUserExists(userId) {
+        try {
+          const { data: user, error } = await supabase
+            .from("users")
+            .select("id")
+            .eq("id", userId)
+            .maybeSingle();
+
+          if (error) throw error;
+
+          if (!user) {
+            const { error: createError } = await supabase
+              .from("users")
+              .insert([{ id: userId }]);
+
+            if (createError) throw createError;
+            return true;
+          }
+          return true;
+        } catch (error) {
+          console.error("Error ensuring user exists:", error);
+          showAlert("error", "Failed to verify user");
+          throw error;
+        }
+      }
+
+      function updateAuthUI() {
+        const authSection = document.getElementById("auth-section");
+        const mobileAuthSection = document.getElementById(
+          "mobile-auth-section"
+        );
+
+        if (currentUser) {
+          const userName = currentUser.email?.split("@")[0] || "User";
+          const initials = userName.substring(0, 2).toUpperCase();
+
+          authSection.innerHTML = `
+            <div class="flex items-center space-x-4">
+              <div class="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center font-medium">
+                ${initials}
+              </div>
+              <span class="text-white font-medium">${userName}</span>
+              <button onclick="logout()" class="ml-4 px-3 py-1 rounded-md text-sm font-medium text-primary-dark bg-blue-100 hover:bg-blue-200 transition">
+                <i class="fas fa-sign-out-alt"></i>
+              </button>
+            </div>
+          `;
+
+          mobileAuthSection.innerHTML = `
+            <div class="flex items-center justify-between px-3 py-3">
+              <div class="flex items-center space-x-3">
+                <div class="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center font-medium">
+                  ${initials}
+                </div>
+                <span class="text-white font-medium">${userName}</span>
+              </div>
+              <button onclick="logout()" class="px-3 py-1 rounded-md text-sm font-medium text-primary-dark bg-blue-100 hover:bg-blue-200 transition">
+                <i class="fas fa-sign-out-alt"></i> Logout
+              </button>
+            </div>
+          `;
+        } else {
+          authSection.innerHTML = `
+            <a href="login.html" class="px-4 py-2 rounded-md text-sm font-medium text-primary-dark bg-blue-100 hover:bg-blue-200 transition">
+              <i class="fas fa-sign-in-alt mr-1"></i> Login
+            </a>
+            <a href="signup.html" class="px-4 py-2 rounded-md text-sm font-medium text-white btn-gradient hover:shadow-md transition">
+              <i class="fas fa-user-plus mr-1"></i> Sign Up
+            </a>
+          `;
+
+          mobileAuthSection.innerHTML = `
+            <a href="login.html" class="block px-3 py-3 text-center text-primary-dark bg-blue-100 hover:bg-blue-200 rounded-md">
+              <i class="fas fa-sign-in-alt mr-2"></i> Login
+            </a>
+            <a href="signup.html" class="block px-3 py-3 text-center text-white btn-gradient hover:shadow-md rounded-md">
+              <i class="fas fa-user-plus mr-2"></i> Sign Up
+            </a>
+          `;
+        }
+      }
+
+      function updateGreeting() {
+        const greetingText = document.getElementById("greeting-text");
+        const subtitleText = document.getElementById("subtitle-text");
+
+        if (currentUser) {
+          const userName = currentUser.email?.split("@")[0] || "User";
+          greetingText.textContent = `Welcome, ${userName}`;
+          subtitleText.textContent = "Your personalized betting insights";
+        } else {
+          greetingText.textContent = "Premium Betting Insights";
+          subtitleText.textContent = "Today's best predictions";
+        }
+      }
+
+      // ================== DATABASE FUNCTIONS ==================
+      async function fetchPredictions() {
+        try {
+          showLoading();
+
+          // Fetch active predictions (pending and not archived)
+          const { data: activeData, error: activeError } = await supabase
+            .from("predictions")
+            .select("*")
+            .eq("status", "pending")
+            .is("is_archived", false)
+            .order("created_at", { ascending: false });
+
+          if (activeError) throw activeError;
+
+          // Fetch history predictions (only won or lost, excluding pending unless archived)
+          const { data: historyData, error: historyError } = await supabase
+            .from("predictions")
+            .select("*")
+            .in("status", ["won", "lost"])
+            .order("created_at", { ascending: false });
+
+          if (historyError) throw historyError;
+
+          activePredictions = activeData || [];
+          historyPredictions = historyData || [];
+
+          renderPredictions();
+          renderHistory();
+          await updatePurchaseButtons();
+        } catch (error) {
+          console.error("Error fetching predictions:", error);
+          showAlert("error", "Failed to load predictions");
+          renderErrorState();
+        } finally {
+          hideLoading();
+        }
+      }
+
+      function renderPredictionType(
+        predictions,
+        container,
+        emptyMessage,
+        type
+      ) {
+        if (predictions.length === 0) {
+          container.innerHTML = `
+            <li class="text-center py-8">
+              <i class="fas fa-times-circle text-3xl text-gray-400 mb-3"></i>
+              <p class="text-gray-500">${emptyMessage}</p>
+            </li>
+          `;
+          return;
+        }
+
+        const recentPredictions = predictions.slice(0, 3);
+        container.innerHTML = recentPredictions
+          .map(
+            (prediction) => `
+            <li class="bg-blue-50 p-4 rounded-lg fade-in border border-blue-100">
+              <div class="mb-3 space-y-2">
+                ${prediction.match_names
+                  .split("\n")
+                  .filter((line) => line.trim())
+                  .map((line) => {
+                    const parts = line.split(" - ");
+                    if (parts.length === 2) {
+                      return `<div class="flex justify-between">
+                        <span class="font-medium text-gray-700">${parts[0]}</span>
+                        <span class="font-medium text-gray-700">${parts[1]}</span>
+                      </div>`;
+                    }
+                    return `<div class="text-gray-700">${line}</div>`;
+                  })
+                  .join("")}
+              </div>
+              <div class="flex items-center justify-between text-sm">
+                <span class="status-badge status-${
+                  prediction.status || "pending"
+                }">
+                  ${prediction.status?.toUpperCase() || "PENDING"}
+                </span>
+                <span class="text-gray-600">
+                  ${
+                    prediction.created_at
+                      ? new Date(prediction.created_at).toLocaleDateString()
+                      : ""
+                  }
+                </span>
+              </div>
+              <div class="mt-2 text-right text-sm font-medium">
+                <span class="text-primary-dark">Price: GHS ${
+                  prediction.price ? prediction.price.toFixed(2) : "0.00"
+                }</span>
+              </div>
+            </li>
+          `
+          )
+          .join("");
+      }
+
+      function renderPredictions() {
+        const freeList = document.getElementById("free-predictions-list");
+        const vipList = document.getElementById("vip-predictions-list");
+        const correctScoreList = document.getElementById(
+          "correct-score-predictions-list"
+        );
+
+        const freePredictions = activePredictions.filter(
+          (p) => p.type === "free"
+        );
+        const vipPredictions = activePredictions.filter(
+          (p) => p.type === "vip"
+        );
+        const correctScorePredictions = activePredictions.filter(
+          (p) => p.type === "correct_score"
+        );
+
+        renderPredictionType(
+          freePredictions,
+          freeList,
+          "No free predictions today",
+          "free"
+        );
+        renderPredictionType(
+          vipPredictions,
+          vipList,
+          "No VIP predictions today",
+          "vip"
+        );
+        renderPredictionType(
+          correctScorePredictions,
+          correctScoreList,
+          "No score predictions today",
+          "correct_score"
+        );
+      }
+
+      function renderHistory() {
+        const historyList = document.getElementById("history-predictions-list");
+        if (historyPredictions.length === 0) {
+          historyList.innerHTML = `
+            <li class="text-center py-8 text-gray-400">
+              <p>No completed predictions yet</p>
+            </li>
+          `;
+          return;
+        }
+
+        historyList.innerHTML = historyPredictions
+          .map(
+            (prediction) => `
+            <li class="bg-blue-50 p-4 rounded-lg fade-in border border-blue-100">
+              <div class="mb-3 space-y-2">
+                ${prediction.match_names
+                  .split("\n")
+                  .filter((line) => line.trim())
+                  .map((line) => {
+                    const parts = line.split(" - ");
+                    if (parts.length === 2) {
+                      return `<div class="flex justify-between">
+                        <span class="font-medium text-gray-700">${parts[0]}</span>
+                        <span class="font-medium text-gray-700">${parts[1]}</span>
+                      </div>`;
+                    }
+                    return `<div class="text-gray-700">${line}</div>`;
+                  })
+                  .join("")}
+              </div>
+              <div class="flex items-center justify-between text-sm">
+                <span class="status-badge status-${
+                  prediction.status || "pending"
+                }">
+                  ${prediction.status?.toUpperCase() || "PENDING"}
+                </span>
+                <span class="text-gray-600">
+                  ${
+                    prediction.created_at
+                      ? new Date(prediction.created_at).toLocaleDateString()
+                      : ""
+                  }
+                </span>
+              </div>
+            </li>
+          `
+          )
+          .join("");
+      }
+
+      function renderEmptyState() {
+        const emptyMessage = `
+          <li class="text-center py-8">
+            <i class="fas fa-calendar-times text-3xl text-gray-400 mb-3"></i>
+            <p class="text-gray-500 font-medium">No predictions for today</p>
+            <p class="text-sm text-gray-400 mt-1">Check back later for updates</p>
+          </li>
+        `;
+
+        document.getElementById("free-predictions-list").innerHTML =
+          emptyMessage;
+        document.getElementById("vip-predictions-list").innerHTML =
+          emptyMessage;
+        document.getElementById("correct-score-predictions-list").innerHTML =
+          emptyMessage;
+      }
+
+      function renderErrorState() {
+        const emptyMessage = `
+          <li class="text-center py-8">
+            <i class="fas fa-exclamation-triangle text-3xl text-red-400 mb-3"></i>
+            <p class="text-gray-500 font-medium">Failed to load predictions</p>
+            <button onclick="fetchPredictions()" class="mt-3 px-4 py-2 btn-gradient text-white rounded-lg text-sm">
+              <i class="fas fa-sync-alt mr-1"></i> Retry
+            </button>
+          </li>
+        `;
+
+        document.getElementById("free-predictions-list").innerHTML =
+          emptyMessage;
+        document.getElementById("vip-predictions-list").innerHTML =
+          emptyMessage;
+        document.getElementById("correct-score-predictions-list").innerHTML =
+          emptyMessage;
+      }
+
+      // ================== PURCHASE FUNCTIONS ==================
+      async function createPurchase(purchaseData) {
+        try {
+          await ensureUserExists(purchaseData.user_id);
+
+          const { data: existing } = await supabase
+            .from("purchases")
+            .select()
+            .eq("user_id", purchaseData.user_id)
+            .eq("prediction_id", purchaseData.prediction_id);
+
+          if (existing?.length > 0) {
+            return await updatePurchase(existing[0].id, purchaseData);
+          }
+
+          const { data, error } = await supabase
+            .from("purchases")
+            .insert(purchaseData)
+            .select();
+
+          if (error) throw error;
+          return data[0];
+        } catch (error) {
+          console.error("Error creating purchase:", error);
+          showAlert("error", "Failed to create purchase");
+          throw error;
+        }
+      }
+
+      async function updatePurchase(purchaseId, updateData) {
+        try {
+          const { data, error } = await supabase
+            .from("purchases")
+            .update(updateData)
+            .eq("id", purchaseId)
+            .select();
+
+          if (error) throw error;
+          return data[0];
+        } catch (error) {
+          console.error("Error updating purchase:", error);
+          showAlert("error", "Failed to update purchase");
+          throw error;
+        }
+      }
+
+      async function hasPurchased(predictionId) {
+        if (!currentUser) return false;
+
+        try {
+          const { data, error } = await supabase
+            .from("purchases")
+            .select("booking_code")
+            .eq("user_id", currentUser.id)
+            .eq("prediction_id", predictionId)
+            .maybeSingle();
+
+          if (error) throw error;
+          return data?.booking_code || false;
+        } catch (error) {
+          console.error("Error checking purchase:", error);
+          showAlert("error", "Failed to check purchase status");
+          return false;
+        }
+      }
+
+      async function updatePurchaseButtons() {
+        if (!currentUser) return;
+
+        try {
+          const { data: purchases, error } = await supabase
+            .from("purchases")
+            .select("prediction_id, prediction:prediction_id(type)")
+            .eq("user_id", currentUser.id)
+            .eq("payment_status", "success");
+
+          if (error) throw error;
+
+          const purchasedTypes = {};
+          purchases.forEach((purchase) => {
+            if (purchase.prediction) {
+              purchasedTypes[purchase.prediction.type] = true;
+            }
+          });
+
+          activePredictions.forEach((prediction) => {
+            const buttonId = `${prediction.type}-prediction-button`;
+            const button = document.getElementById(buttonId);
+
+            if (button) {
+              if (
+                purchasedTypes[prediction.type] ||
+                prediction.type === "free" ||
+                prediction.price <= 0
+              ) {
+                button.innerHTML =
+                  '<i class="fas fa-eye"></i> View Booking Code';
+                button.onclick = async () => {
+                  const code = await getBookingCode(prediction.id);
+                  showOrderConfirmation(prediction, code);
+                };
+              } else {
+                button.innerHTML =
+                  prediction.price > 0
+                    ? '<i class="fas fa-lock-open"></i> Unlock Booking Code'
+                    : '<i class="fas fa-search"></i> Get Booking Code';
+                button.onclick = () => handleGetOdds(prediction.type);
+              }
+            }
+          });
+        } catch (error) {
+          console.error("Error updating purchase buttons:", error);
+          showAlert("error", "Failed to update purchase buttons");
+        }
+      }
+
+      function generateBookingCode(prediction) {
+        const typePrefix =
+          prediction.type === "vip"
+            ? "VIP"
+            : prediction.type === "correct_score"
+            ? "CS"
+            : "FREE";
+        return `${typePrefix}-${Math.random()
+          .toString(36)
+          .substr(2, 8)
+          .toUpperCase()}`;
+      }
+
+      async function getBookingCode(predictionId) {
+        try {
+          const { data: purchase, error } = await supabase
+            .from("purchases")
+            .select("booking_code")
+            .eq("user_id", currentUser.id)
+            .eq("prediction_id", predictionId)
+            .maybeSingle();
+
+          if (error) throw error;
+          return (
+            purchase?.booking_code ||
+            generateBookingCode(
+              activePredictions.find((p) => p.id === predictionId) ||
+                historyPredictions.find((p) => p.id === predictionId)
+            )
+          );
+        } catch (error) {
+          console.error("Error getting booking code:", error);
+          showAlert("error", "Failed to load booking code");
+          return generateBookingCode(
+            activePredictions.find((p) => p.id === predictionId) ||
+              historyPredictions.find((p) => p.id === predictionId)
+          );
+        }
+      }
+
+      function showOrderConfirmation(prediction, bookingCode) {
+        const modal = document.getElementById("orderConfirmationModal");
+        const headerEl = document.getElementById("orderHeader");
+        const titleEl = document.getElementById("predictionTitle");
+        const detailsEl = document.getElementById("predictionDetails");
+        const codeEl = document.getElementById("bookingCode");
+
+        if (prediction.type === "free" || prediction.price <= 0) {
+          headerEl.innerHTML = `
+            <i class="fas fa-gift text-4xl mb-3"></i>
+            <h3 class="text-2xl font-semibold">This Prediction is Free!</h3>
+            <p class="opacity-90">Enjoy your free prediction</p>
+          `;
+        } else {
+          headerEl.innerHTML = `
+            <i class="fas fa-check-circle text-4xl mb-3"></i>
+            <h3 class="text-2xl font-semibold">Payment Successful!</h3>
+            <p class="opacity-90">Your prediction is now unlocked</p>
+          `;
+        }
+
+        titleEl.textContent =
+          prediction.type === "vip"
+            ? "VIP Prediction"
+            : prediction.type === "correct_score"
+            ? "Correct Score"
+            : "Free Prediction";
+        detailsEl.textContent =
+          prediction.match_names.split("\n")[0] || "Premium betting insight";
+        codeEl.textContent = bookingCode;
+        modal.classList.add("active");
+      }
+
+      // ================== PAYMENT FUNCTIONS ==================
+      async function initiatePayment(prediction) {
+        if (paymentInProgress) return;
+        paymentInProgress = true;
+
+        if (!currentUser || !prediction) {
+          showAlert("error", "User or prediction missing.");
+          paymentInProgress = false;
+          return;
+        }
+
+        const button = document.getElementById(
+          `${prediction.type}-prediction-button`
+        );
+        if (button) {
+          button.disabled = true;
+          button.innerHTML =
+            '<i class="fas fa-spinner fa-spin"></i> Processing...';
+        }
+
+        try {
+          const existingCode = await hasPurchased(prediction.id);
+          if (existingCode) {
+            showOrderConfirmation(prediction, existingCode);
+            paymentInProgress = false;
+            return;
+          }
+
+          const userEmail = currentUser.email;
+          const amountInKobo = Math.round((prediction.price || 0) * 100);
+          const paymentRef = `PRED-${Date.now()}-${Math.random()
+            .toString(36)
+            .substr(2, 5)}`;
+
+          const handler = PaystackPop.setup({
+            key: PAYSTACK_PUBLIC_KEY,
+            email: userEmail,
+            amount: amountInKobo,
+            ref: paymentRef,
+            currency: "GHS",
+            callback: (response) =>
+              handlePaymentCallback(response, prediction, paymentRef, button),
+            onClose: () => handlePaymentClose(button),
+            metadata: {
+              prediction_id: prediction.id,
+              user_id: currentUser.id,
+            },
+          });
+
+          handler.openIframe();
+        } catch (error) {
+          console.error("Payment initiation error:", error);
+          showAlert("error", "Failed to initiate payment");
+          if (button) {
+            button.disabled = false;
+            button.innerHTML =
+              '<i class="fas fa-lock-open"></i> Unlock Booking Code';
+          }
+          paymentInProgress = false;
+        }
+      }
+
+      async function handlePaymentCallback(
+        response,
+        prediction,
+        paymentRef,
+        button
+      ) {
+        try {
+          if (response.status === "success") {
+            const bookingCode = generateBookingCode(prediction);
+
+            await createPurchase({
+              user_id: currentUser.id,
+              prediction_id: prediction.id,
+              booking_code: bookingCode,
+              payment_reference: paymentRef,
+              payment_status: "success",
+              amount: prediction.price,
+            });
+
+            showOrderConfirmation(prediction, bookingCode);
+            showAlert("success", "Payment successful!");
+            await updatePurchaseButtons();
+          }
+        } catch (error) {
+          console.error("Payment processing error:", error);
+          showAlert("error", "Payment verified but failed to save details");
+        } finally {
+          paymentInProgress = false;
+          if (button) {
+            button.disabled = false;
+            button.innerHTML = '<i class="fas fa-eye"></i> View Booking Code';
+          }
+        }
+      }
+
+      function handlePaymentClose(button) {
+        showAlert("warning", "Payment window closed");
+        paymentInProgress = false;
+        if (button) {
+          button.disabled = false;
+          button.innerHTML =
+            '<i class="fas fa-lock-open"></i> Unlock Booking Code';
+        }
+      }
+
+      async function handleGetOdds(type) {
+        try {
+          if (!currentUser) {
+            showAlert("warning", "Please login to access booking codes");
+            document.getElementById("loginModal").classList.add("active");
+            return;
+          }
+
+          const prediction = activePredictions.find((p) => p.type === type);
+          if (!prediction) {
+            showAlert(
+              "error",
+              `No ${type.replace("_", " ")} predictions available`
+            );
+            return;
+          }
+
+          const existingCode = await hasPurchased(prediction.id);
+          if (existingCode || type === "free" || prediction.price <= 0) {
+            const code = existingCode || (await getBookingCode(prediction.id));
+            showOrderConfirmation(prediction, code);
+          } else {
+            await initiatePayment(prediction);
+          }
+        } catch (error) {
+          console.error(`Error in handleGetOdds for type ${type}:`, error);
+          showAlert("error", "Failed to get booking code. Please try again.");
+        }
+      }
+
+      // ================== UI HELPER FUNCTIONS ==================
+      function closeOrderModal() {
+        document
+          .getElementById("orderConfirmationModal")
+          .classList.remove("active");
+      }
+
+      function closeLoginModal() {
+        document.getElementById("loginModal").classList.remove("active");
+      }
+
+      function copyBookingCode() {
+        const code = document.getElementById("bookingCode").textContent;
+        const copyBtn = document.getElementById("copyButton");
+
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard
+            .writeText(code)
+            .then(() => {
+              updateCopyButtonUI(copyBtn);
+            })
+            .catch((err) => {
+              console.error("Clipboard API failed:", err);
+              fallbackCopyToClipboard(code, copyBtn);
+            });
+        } else {
+          console.warn(
+            "Clipboard copying requires HTTPS for automatic copying."
+          );
+          showAlert(
+            "warning",
+            "Please use HTTPS to enable automatic copying on mobile."
+          );
+          fallbackCopyToClipboard(code, copyBtn);
+        }
+      }
+
+      function fallbackCopyToClipboard(code, copyBtn) {
+        try {
+          const textArea = document.createElement("textarea");
+          textArea.value = code;
+          textArea.style.position = "fixed";
+          textArea.style.opacity = "0";
+          document.body.appendChild(textArea);
+          textArea.focus();
+          textArea.select();
+          document.execCommand("copy");
+          document.body.removeChild(textArea);
+          updateCopyButtonUI(copyBtn);
+        } catch (err) {
+          console.error("Fallback copy failed:", err);
+          showAlert(
+            "error",
+            "Failed to copy booking code. Please copy manually."
+          );
+        }
+      }
+
+      function updateCopyButtonUI(copyBtn) {
+        copyBtn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+        copyBtn.classList.remove("bg-blue-100", "text-primary-dark");
+        copyBtn.classList.add("bg-green-500", "text-white");
+
+        document.getElementById("redirectPrompt").classList.remove("hidden");
+        showAlert("betting", "🎉 BOOM! Code Copied! Time to win big! 🎰");
+        createConfetti();
+
+        setTimeout(() => {
+          copyBtn.innerHTML = '<i class="fas fa-copy"></i> Copy Booking Code';
+          copyBtn.classList.remove("bg-green-500", "text-white");
+          copyBtn.classList.add("bg-blue-100", "text-primary-dark");
+        }, 3000);
+      }
+
+      function createConfetti() {
+        const colors = ["#3b82f6", "#1e40af", "#1e1b4b", "#e5e7eb"];
+        for (let i = 0; i < 50; i++) {
+          const confetti = document.createElement("div");
+          confetti.className = "confetti";
+          confetti.style.backgroundColor =
+            colors[Math.floor(Math.random() * colors.length)];
+          confetti.style.left = Math.random() * 100 + "vw";
+          confetti.style.width = Math.random() * 10 + 5 + "px";
+          confetti.style.height = Math.random() * 10 + 5 + "px";
+          confetti.style.animationDuration = Math.random() * 2 + 2 + "s";
+          document.body.appendChild(confetti);
+          setTimeout(() => confetti.remove(), 3000);
+        }
+      }
+
+      function showAlert(type, message) {
+        const alertContainer = document.getElementById("alert-container");
+        const alert = document.createElement("div");
+
+        let alertClass = "alert";
+        let icon = "fa-info-circle";
+
+        switch (type) {
+          case "success":
+            alertClass += " alert-success";
+            icon = "fa-check-circle";
+            break;
+          case "error":
+            alertClass += " alert-error";
+            icon = "fa-exclamation-circle";
+            break;
+          case "warning":
+            alertClass += " alert-warning";
+            icon = "fa-exclamation-triangle";
+            break;
+          case "betting":
+            alertClass += " alert-betting";
+            icon = "fa-trophy";
+            break;
+          default:
+            alertClass += " alert-success";
+        }
+
+        alert.className = `${alertClass} show`;
+        alert.innerHTML = `
+          <div class="flex items-start">
+            <i class="fas ${icon} mr-3 mt-1"></i>
+            <div><p class="font-medium">${message}</p></div>
+            <button onclick="this.parentElement.remove()" class="ml-4">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+        `;
+
+        alertContainer.appendChild(alert);
+
+        setTimeout(() => {
+          alert.classList.remove("show");
+          setTimeout(() => alert.remove(), 300);
+        }, 5000);
+      }
+
+      function showLoading() {
+        document.getElementById("loading-overlay").classList.remove("hidden");
+      }
+
+      function hideLoading() {
+        document.getElementById("loading-overlay").classList.add("hidden");
+      }
+
+      // ================== AUTH FUNCTIONS ==================
+      async function logout() {
+        try {
+          const { error } = await supabase.auth.signOut();
+          if (error) throw error;
+          currentUser = null;
+          updateAuthUI();
+          updateGreeting();
+          showAlert("success", "Logged out successfully");
+          await fetchPredictions();
+        } catch (error) {
+          console.error("Logout error:", error);
+          showAlert("error", "Failed to logout. Please try again.");
+        }
+      }
+
+      // ================== REAL-TIME UPDATES ==================
+      function subscribeToPredictions() {
+        supabase
+          .channel("predictions-changes")
+          .on(
+            "postgres_changes",
+            {
+              event: "*",
+              schema: "public",
+              table: "predictions",
+            },
+            (payload) => {
+              fetchPredictions();
+              showAlert("success", "Predictions updated with new changes!");
+            }
+          )
+          .subscribe();
+      }
+
+      // ================== INITIALIZATION ==================
+      window.handleGetOdds = handleGetOdds;
+      window.closeOrderModal = closeOrderModal;
+      window.closeLoginModal = closeLoginModal;
+      window.copyBookingCode = copyBookingCode;
+      window.logout = logout;
+
+      document.addEventListener("DOMContentLoaded", async () => {
+        const mobileMenuButton = document.getElementById("mobile-menu-button");
+        const mobileMenu = document.getElementById("mobile-menu");
+
+        mobileMenuButton?.addEventListener("click", () => {
+          mobileMenu.classList.toggle("hidden");
+        });
+
+        // Close mobile menu on touch outside
+        document.addEventListener("touchstart", (e) => {
+          const isClickInside =
+            mobileMenu.contains(e.target) ||
+            mobileMenuButton.contains(e.target);
+          if (!isClickInside && !mobileMenu.classList.contains("hidden")) {
+            mobileMenu.classList.add("hidden");
+          }
+        });
+
+        document.querySelectorAll(".modal-overlay").forEach((modal) => {
+          modal.addEventListener("click", (e) => {
+            if (e.target === modal) modal.classList.remove("active");
+          });
+        });
+
+        document
+          .getElementById("free-prediction-button")
+          ?.addEventListener("click", () => handleGetOdds("free"));
+        document
+          .getElementById("vip-prediction-button")
+          ?.addEventListener("click", () => handleGetOdds("vip"));
+        document
+          .getElementById("correct-score-button")
+          ?.addEventListener("click", () => handleGetOdds("correct_score"));
+
+        const copyButton = document.getElementById("copyButton");
+        copyButton?.addEventListener("click", copyBookingCode);
+        copyButton?.addEventListener("touchstart", (e) => {
+          e.preventDefault();
+          copyBookingCode();
+        });
+
+        const {
+          data: { user },
+        } = await supabase.auth.getUser();
+        currentUser = user;
+        updateAuthUI();
+        updateGreeting();
+
+        await fetchPredictions();
+        subscribeToPredictions();
+
+        if (!window.isSecureContext) {
+          console.warn("Not in a secure context. Clipboard API may not work.");
+          showAlert(
+            "warning",
+            "Please use HTTPS to enable automatic copying on mobile."
+          );
+        }
+      });
+    </script>
+  </body>
+</html>

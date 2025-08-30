@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PoiseGames - Premium Betting Intelligence</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Poppins", sans-serif;
+      }
+      .nav-gradient {
+        background: linear-gradient(135deg, #1e40af 0%, #1e1b4b 100%);
+      }
+      .btn-gradient {
+        background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
+      }
+      .btn-gradient:hover {
+        background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+      }
+      .hero-gradient {
+        /* Reduced opacity from 0.9 to 0.7 for better background image visibility */
+        background: linear-gradient(
+          135deg,
+          rgba(30, 64, 175, 0.7) 0%,
+          rgba(30, 27, 75, 0.7) 100%
+        );
+      }
+      .underline-animation {
+        position: relative;
+      }
+      .underline-animation:after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: -4px;
+        left: 0;
+        background-color: #3b82f6;
+        transition: width 0.3s;
+      }
+      .underline-animation:hover:after {
+        width: 100%;
+      }
+      .hero-section {
+        background-image: url("assets/img13.jpg");
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+      }
+      .card-hover {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+      .card-hover:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+      }
+      .stat-card {
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(12px);
+      }
+      @media (max-width: 768px) {
+        .hero-section {
+          background-attachment: scroll;
+        }
+        .hero-content {
+          padding-top: 80px;
+          padding-bottom: 200px; /* Further increased padding to create more space for stats cards */
+        }
+        .stats-container {
+          position: relative;
+          bottom: auto;
+          padding-bottom: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-gray-100">
+    <!-- Navbar -->
+    <nav class="nav-gradient shadow-lg fixed w-full top-0 z-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16">
+          <div class="flex-shrink-0 flex items-center">
+            <a href="index.html" class="flex items-center">
+              <div class="bg-blue-500 p-2 rounded-lg">
+                <i class="fas fa-futbol text-white text-xl"></i>
+              </div>
+              <span class="ml-3 text-white text-xl font-bold">
+                Poise<span class="text-blue-200">Games</span>
+              </span>
+            </a>
+          </div>
+
+          <div class="hidden md:flex items-center space-x-6">
+            <a
+              href="index.html"
+              class="text-white hover:text-blue-200 underline-animation font-medium"
+              ><i class="fas fa-home mr-1"></i> Home</a
+            >
+            <a
+              href="predictions.html"
+              class="text-white hover:text-blue-200 underline-animation font-medium"
+              ><i class="fas fa-trophy mr-1"></i>Get Odds</a
+            >
+           
+            <a
+              href="about.html"
+              class="text-white hover:text-blue-200 underline-animation font-medium"
+              ><i class="fas fa-info-circle mr-1"></i> About</a
+            >
+
+            <div id="auth-buttons" class="ml-4 flex items-center space-x-3">
+              <a
+                href="login.html"
+                class="px-3 py-2 rounded-md text-sm font-medium text-gray-900 bg-white hover:bg-blue-100 transition"
+                >Login</a
+              >
+              <a
+                href="signup.html"
+                class="px-3 py-2 rounded-md text-sm font-medium text-white btn-gradient hover:shadow-md transition"
+                >Sign Up</a
+              >
+            </div>
+
+            <div id="user-profile" class="ml-4 hidden">
+              <div class="relative group">
+                <button class="flex items-center focus:outline-none">
+                  <span class="text-white mr-2" id="username">User</span>
+                  <div
+                    class="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center text-white"
+                  >
+                    <i class="fas fa-user"></i>
+                  </div>
+                </button>
+                <div
+                  class="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 hidden group-hover:block"
+                >
+                  <a
+                    href="#"
+                    class="block px-4 py-2 text-sm text-gray-900 hover:bg-blue-50"
+                    ><i class="fas fa-user mr-2"></i> Profile</a
+                  >
+                  <a
+                    href="#"
+                    class="block px-4 py-2 text-sm text-gray-900 hover:bg-blue-50"
+                    ><i class="fas fa-cog mr-2"></i> Settings</a
+                  >
+                  <a
+                    href="login.html"
+                    id="logout-btn"
+                    class="block px-4 py-2 text-sm text-red-500 hover:bg-blue-50"
+                    ><i class="fas fa-sign-out-alt mr-2"></i> Logout</a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="md:hidden flex items-center">
+            <button
+              id="mobile-menu-button"
+              class="text-white hover:text-blue-200 focus:outline-none"
+            >
+              <i class="fas fa-bars text-xl"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="mobile-menu" class="nav-gradient md:hidden hidden">
+        <div class="px-4 pt-2 pb-4 space-y-2">
+          <a
+            href="index.html"
+            class="block px-3 py-2 text-white hover:bg-blue-500/20 rounded-md"
+            ><i class="fas fa-home mr-2"></i> Home</a
+          >
+          <a
+            href="predictions.html"
+            class="block px-3 py-2 text-white hover:bg-blue-500/20 rounded-md"
+            ><i class="fas fa-trophy mr-2"></i> Get Odds</a
+          >
+          <!-- <a
+            href="leagues.html"
+            class="block px-3 py-2 text-white hover:bg-blue-500/20 rounded-md"
+            ><i class="fas fa-list-ol mr-2"></i> Leagues</a
+          > -->
+          <a
+            href="about.html"
+            class="block px-3 py-2 text-white hover:bg-blue-500/20 rounded-md"
+            ><i class="fas fa-info-circle mr-2"></i> About</a
+          >
+          <div
+            id="mobile-auth-buttons"
+            class="pt-2 border-t border-blue-500/30 space-y-2"
+          >
+            <a
+              href="login.html"
+              class="block px-3 py-2 text-center text-gray-900 bg-white hover:bg-blue-100 rounded-md"
+              >Login</a
+            >
+            <a
+              href="signup.html"
+              class="block px-3 py-2 text-center text-white btn-gradient hover:shadow-md rounded-md"
+              >Sign Up</a
+            >
+          </div>
+          <div
+            id="mobile-user-profile"
+            class="hidden pt-2 border-t border-blue-500/30 space-y-2"
+          >
+            <div class="px-3 py-2 flex items-center">
+              <div
+                class="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center text-white mr-3"
+              >
+                <i class="fas fa-user"></i>
+              </div>
+              <span class="text-white" id="mobile-username">User</span>
+            </div>
+            <a
+              href="#"
+              class="block px-3 py-2 text-white hover:bg-blue-500/20 rounded-md"
+              ><i class="fas fa-user mr-2"></i> Profile</a
+            >
+            <a
+              href="#"
+              class="block px-3 py-2 text-white hover:bg-blue-500/20 rounded-md"
+              ><i class="fas fa-cog mr-2"></i> Settings</a
+            >
+            <a
+              href="login.html"
+              id="mobile-logout-btn"
+              class="block px-3 py-2 text-red-300 hover:bg-red-500/10 rounded-md"
+              ><i class="fas fa-sign-out-alt mr-2"></i> Logout</a
+            >
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen hero-section">
+      <div class="absolute inset-0 hero-gradient"></div>
+      <div
+        class="relative z-10 h-full flex flex-col justify-center items-center px-4 sm:px-6 lg:px-8 text-center text-white hero-content"
+      >
+        <h1
+          class="text-3xl sm:text-4xl md:text-5xl font-bold mb-6 leading-tight"
+        >
+          Elevate Your <span class="text-yellow-100">Betting Game</span>
+        </h1>
+       
+        
+<a href="https://t.me/adombenson" target="_blank" rel="noopener noreferrer">
+  <button
+    class="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-3 px-8 rounded-full transition-all duration-300 transform hover:scale-105 shadow-lg"
+  >
+    Join channel
+  </button>
+</a>
+
+
+        </div>
+      </div>
+    </section>
+    <section class="bg-blue-900">
+      <div
+        class="absolute bottom-0 left-0 right-0 py-6 bg-gradient-to-t from-gray-900/50 to-transparent stats-container"
+      >
+        <div class="container mx-auto px-4">
+          <div
+            class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 text-center"
+          >
+            <div class="stat-card p-4 rounded-lg">
+              <p class="text-xl sm:text-2xl font-bold text-blue-200">95%</p>
+              <p class="text-sm text-white">Accuracy Rate</p>
+            </div>
+            <div class="stat-card p-4 rounded-lg">
+              <p class="text-xl sm:text-2xl font-bold text-blue-200">15K+</p>
+              <p class="text-sm text-white">Active Members</p>
+            </div>
+            <div class="stat-card p-4 rounded-lg">
+              <p class="text-xl sm:text-2xl font-bold text-blue-200">24/7</p>
+              <p class="text-sm text-white">Support</p>
+            </div>
+            <div class="stat-card p-4 rounded-lg">
+              <p class="text-xl sm:text-2xl font-bold text-blue-200">50+</p>
+              <p class="text-sm text-white">Leagues Covered</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+   
+
+    <!-- Leagues Section -->
+    <section class="py-12 md:py-20 bg-white">
+      <div class="container mx-auto px-4">
+        <div class="text-center mb-12">
+          <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
+            Leagues We Cover
+          </h2>
+          <p class="text-base md:text-lg text-blue-800 max-w-2xl mx-auto">
+            Comprehensive coverage of all major football leagues worldwide.
+          </p>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+          <div class="relative group overflow-hidden rounded-xl h-32 sm:h-40">
+            <img
+              src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=800&q=80"
+              alt="Premier League"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+            <div
+              class="absolute inset-0 bg-blue-800/70 flex items-center justify-center flex-col p-3 text-center"
+            >
+              <h3 class="text-base font-bold text-white">Premier League</h3>
+              <p class="text-xs text-blue-200">England</p>
+            </div>
+          </div>
+          <div class="relative group overflow-hidden rounded-xl h-32 sm:h-40">
+            <img
+              src="https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&w=800&q=80"
+              alt="La Liga"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+            <div
+              class="absolute inset-0 bg-gray-900/70 flex items-center justify-center flex-col p-3 text-center"
+            >
+              <h3 class="text-base font-bold text-white">La Liga</h3>
+              <p class="text-xs text-blue-200">Spain</p>
+            </div>
+          </div>
+          <div class="relative group overflow-hidden rounded-xl h-32 sm:h-40">
+            <img
+              src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=800&q=80"
+              alt="Serie A"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+            <div
+              class="absolute inset-0 bg-blue-500/70 flex items-center justify-center flex-col p-3 text-center"
+            >
+              <h3 class="text-base font-bold text-white">Serie A</h3>
+              <p class="text-xs text-blue-200">Italy</p>
+            </div>
+          </div>
+          <div class="relative group overflow-hidden rounded-xl h-32 sm:h-40">
+            <img
+              src="https://images.unsplash.com/photo-1552667466-07770ae110d0?auto=format&fit=crop&w=800&q=80"
+              alt="Bundesliga"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+            <div
+              class="absolute inset-0 bg-blue-800/70 flex items-center justify-center flex-col p-3 text-center"
+            >
+              <h3 class="text-base font-bold text-white">Bundesliga</h3>
+              <p class="text-xs text-blue-200">Germany</p>
+            </div>
+          </div>
+          <div class="relative group overflow-hidden rounded-xl h-32 sm:h-40">
+            <img
+              src="assets/img15.jpg"
+              alt="Ligue 1"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+            <div
+              class="absolute inset-0 bg-gray-900/70 flex items-center justify-center flex-col p-3 text-center"
+            >
+              <h3 class="text-base font-bold text-white">Ligue 1</h3>
+              <p class="text-xs text-blue-200">France</p>
+            </div>
+          </div>
+          <div class="relative group overflow-hidden rounded-xl h-32 sm:h-40">
+            <img
+              src="assets/img14.jpg"
+              alt="GPL"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+                <div
+              class="absolute inset-0 bg-blue-800/70 flex items-center justify-center flex-col p-3 text-center"
+            >
+              <h3 class="text-base font-bold text-white">GPL</h3>
+              <p class="text-xs text-blue-200">GPL</p>
+            </div>
+            
+          <div class="relative group overflow-hidden rounded-xl h-32 sm:h-40">
+            <img
+              src="assets/img8.jpg"
+              alt="UCL"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+            <div
+              class="absolute inset-0 bg-blue-800/70 flex items-center justify-center flex-col p-3 text-center"
+            >
+              <h3 class="text-base font-bold text-white">Champions League</h3>
+              <p class="text-xs text-blue-200">Europe</p>
+            </div>
+          </div>
+          <div class="relative group overflow-hidden rounded-xl h-32 sm:h-40">
+            <img
+              src="assets/img10.jpg"
+              alt="Europa League"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+            <div
+              class="absolute inset-0 bg-gray-900/70 flex items-center justify-center flex-col p-3 text-center"
+            >
+              <h3 class="text-base font-bold text-white">Europa League</h3>
+              <p class="text-xs text-blue-200">Europe</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-12 md:py-20 bg-gray-900">
+      <div class="container mx-auto px-4">
+        <div class="text-center mb-12">
+          <h2 class="text-2xl md:text-3xl font-bold text-white mb-4">
+            What Our Members Say
+          </h2>
+          <p class="text-base md:text-lg text-blue-200 max-w-2xl mx-auto">
+            Trusted by thousands of bettors across Ghana and beyond.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-white p-6 rounded-xl shadow-lg">
+            <div class="flex items-center mb-4">
+              <div
+                class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-gray-900 font-bold mr-3"
+              >
+                DB
+              </div>
+              <div>
+                <h4 class="font-bold text-gray-900">Derick Boateng</h4>
+                <p class="text-sm text-blue-800">VIP Member</p>
+              </div>
+            </div>
+            <p class="text-gray-600 text-sm mb-4">
+              "PoiseGames' consistency here is unmatched. I don’t stress anymore, I just enjoy the wins"
+            </p>
+            <div class="flex text-yellow-400">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i
+              ><i class="fas fa-star"></i><i class="fas fa-star"></i
+              ><i class="fas fa-star"></i>
+            </div>
+          </div>
+          <div class="bg-white p-6 rounded-xl shadow-lg">
+            <div class="flex items-center mb-4">
+              <div
+                class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-gray-900 font-bold mr-3"
+              >
+                RM
+              </div>
+              <div>
+                <h4 class="font-bold text-gray-900">Ransford Mensah</h4>
+                <p class="text-sm text-blue-800">Premium Member</p>
+              </div>
+            </div>
+            <p class="text-gray-600 text-sm mb-4">
+              "Ever since I joined, I’ve been winning more often than I ever imagined. The results speak for themselves!"
+            </p>
+            <div class="flex text-yellow-400">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i
+              ><i class="fas fa-star"></i><i class="fas fa-star"></i
+              ><i class="fas fa-star-half-alt"></i>
+            </div>
+          </div>
+          <div class="bg-white p-6 rounded-xl shadow-lg">
+            <div class="flex items-center mb-4">
+              <div
+                class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-gray-900 font-bold mr-3"
+              >
+                EO
+              </div>
+              <div>
+                <h4 class="font-bold text-gray-900">Emmanuel Olebune</h4>
+                <p class="text-sm text-blue-800">Pro Member</p>
+              </div>
+            </div>
+            <p class="text-gray-600 text-sm mb-4">
+              "PoiseGames stands out with exceptional European league coverage
+              and favorable odds."
+            </p>
+            
+            <div class="flex text-yellow-400">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i
+              ><i class="fas fa-star"></i><i class="fas fa-star"></i
+              ><i class="fas fa-star"></i>
+            </div>
+          </div>
+            <div class="bg-white p-6 rounded-xl shadow-lg">
+            <div class="flex items-center mb-4">
+              <div
+                class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-gray-900 font-bold mr-3"
+              >
+                SD
+              </div>
+              <div>
+                <h4 class="font-bold text-gray-900">Sipho Dlamini</h4>
+                <p class="text-sm text-blue-800">Pro Member</p>
+              </div>
+            </div>
+            <p class="text-gray-600 text-sm mb-4">
+              "I was skeptical at first, but now I’m glad I trusted this — my weekends have never been this rewarding."
+            </p>
+            
+            <div class="flex text-yellow-400">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i
+              ><i class="fas fa-star"></i><i class="fas fa-star"></i
+              ><i class="fas fa-star"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-12 md:py-20 bg-gradient-to-r from-blue-800 to-gray-900">
+      <div class="container mx-auto px-4 text-center">
+        <h2 class="text-2xl md:text-3xl font-bold text-white mb-6">
+          Ready to Win
+        </h2>
+        <p class="text-base md:text-lg text-blue-200 mb-8">
+          Join Ghana's most trusted betting community today and start making
+          smarter bets.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="https://t.me/adombenson" target="_blank" rel="noopener noreferrer">
+  <button
+    class="bg-yellow-100 hover:bg-white text-gray-900 font-semibold py-3 px-8 rounded-full transition-all duration-300 transform hover:scale-105 shadow-lg"
+  >
+    Get Started
+  </button>
+</a>
+
+        
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-10">
+      <div class="container mx-auto px-4">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+          <div>
+            <h3 class="text-lg font-bold mb-4 flex items-center">
+              <div class="bg-blue-500 p-2 rounded-lg mr-2">
+                <i class="fas fa-futbol text-yellow-100"></i>
+              </div>
+              PoiseGames
+            </h3>
+            <p class="text-blue-200 text-sm mb-4">
+               Leading platform for accurate sports betting guidance.
+            </p>
+            <div class="flex space-x-4">
+            
+              <a href="https://t.me/adombenson" class="text-blue-200 hover:text-blue-500"
+                ><i class="fab fa-telegram"></i
+              ></a>
+            </div>
+          </div>
+          <div>
+            <h4 class="text-base font-bold mb-4">Quick Links</h4>
+            <ul class="space-y-2 text-sm">
+              <li>
+                <a href="index.html" class="text-blue-200 hover:text-white"
+                  >Home</a
+                >
+              </li>
+              <li>
+                <a
+                  href="predictions.html"
+                  class="text-blue-200 hover:text-white"
+                  >Get Odds</a
+                >
+              </li>
+              
+              <li>
+                <a href="about.html" class="text-blue-200 hover:text-white"
+                  >About Us</a
+                >
+              </li>
+            </ul>
+          </div>
+         
+          <div>
+            <h4 class="text-base font-bold mb-4">Contact Us</h4>
+            <ul class="space-y-2 text-sm">
+              <li class="flex items-center">
+                <i class="fas fa-envelope mr-2 text-blue-500"></i>
+                <a
+                  href="mailto:info@poisegames.com"
+                  class="text-blue-200 hover:text-white"
+                  >poisegames6@gmail.com</a
+                >
+              </li>
+              <li class="flex items-center">
+              
+             
+            </ul>
+          </div>
+        </div>
+        <div
+          class="border-t border-blue-500/30 mt-8 pt-6 text-center text-blue-200 text-sm"
+        >
+          <p>&copy; 2025 PoiseGames. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+      // Mobile menu toggle
+      const mobileMenuButton = document.getElementById("mobile-menu-button");
+      const mobileMenu = document.getElementById("mobile-menu");
+      mobileMenuButton.addEventListener("click", () => {
+        mobileMenu.classList.toggle("hidden");
+      });
+
+      // Close mobile menu when clicking outside
+      document.addEventListener("click", (event) => {
+        const isClickInside =
+          mobileMenu.contains(event.target) ||
+          mobileMenuButton.contains(event.target);
+        if (!isClickInside && !mobileMenu.classList.contains("hidden")) {
+          mobileMenu.classList.add("hidden");
+        }
+      });
+
+      // Simulated login state with localStorage persistence
+      let isLoggedIn = localStorage.getItem("isLoggedIn") === "true";
+      const authButtons = document.getElementById("auth-buttons");
+      const userProfile = document.getElementById("user-profile");
+      const mobileAuthButtons = document.getElementById("mobile-auth-buttons");
+      const mobileUserProfile = document.getElementById("mobile-user-profile");
+      const usernameDisplay = document.getElementById("username");
+      const mobileUsernameDisplay = document.getElementById("mobile-username");
+      const storedUsername = localStorage.getItem("username") || "John Doe";
+
+      function updateAuthState() {
+        if (isLoggedIn) {
+          authButtons.classList.add("hidden");
+          userProfile.classList.remove("hidden");
+          mobileAuthButtons.classList.add("hidden");
+          mobileUserProfile.classList.remove("hidden");
+          usernameDisplay.textContent = storedUsername;
+          mobileUsernameDisplay.textContent = storedUsername;
+        } else {
+          authButtons.classList.remove("hidden");
+          userProfile.classList.add("hidden");
+          mobileAuthButtons.classList.remove("hidden");
+          mobileUserProfile.classList.add("hidden");
+        }
+      }
+
+      // Logout functionality
+      document
+        .getElementById("logout-btn")
+        ?.addEventListener("click", (event) => {
+          event.preventDefault(); // Prevent navigation if needed
+          localStorage.setItem("isLoggedIn", "false");
+          localStorage.removeItem("username");
+          isLoggedIn = false;
+          updateAuthState();
+          // Optionally redirect to login.html
+          window.location.href = "login.html";
+        });
+      document
+        .getElementById("mobile-logout-btn")
+        ?.addEventListener("click", (event) => {
+          event.preventDefault();
+          localStorage.setItem("isLoggedIn", "false");
+          localStorage.removeItem("username");
+          isLoggedIn = false;
+          updateAuthState();
+          window.location.href = "login.html";
+        });
+
+      // Simulate login (for testing: you can call this on actual login success)
+      function simulateLogin(username = "John Doe") {
+        localStorage.setItem("isLoggedIn", "true");
+        localStorage.setItem("username", username);
+        isLoggedIn = true;
+        updateAuthState();
+      }
+
+      // Initialize auth state
+      updateAuthState();
+
+      // For testing: Uncomment to simulate login on load
+      // simulateLogin();
+
+      // Intersection Observer for animations
+      document.addEventListener("DOMContentLoaded", () => {
+        const elements = document.querySelectorAll(".card-hover");
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("opacity-100", "translate-y-0");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.2 }
+        );
+
+        elements.forEach((element) => {
+          element.classList.add(
+            "opacity-0",
+            "translate-y-4",
+            "transition-all",
+            "duration-500"
+          );
+          observer.observe(element);
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PoiseGames - About Us</title>
+    <!-- Tailwind CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome for icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Poppins", sans-serif;
+      }
+      .nav-gradient {
+        background: linear-gradient(135deg, #1e40af 0%, #1e1b4b 100%);
+      }
+      .btn-gradient {
+        background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
+      }
+      .btn-gradient:hover {
+        background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+      }
+      .underline-animation {
+        position: relative;
+      }
+      .underline-animation:after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: -4px;
+        left: 0;
+        background-color: #3b82f6;
+        transition: width 0.3s;
+      }
+      .underline-animation:hover:after {
+        width: 100%;
+      }
+      .mobile-menu {
+        background: linear-gradient(135deg, #1e40af 0%, #1e1b4b 100%);
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(-10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .animate-menu-item {
+        animation: fadeIn 0.3s ease forwards;
+      }
+      :root {
+        --nav-height: 6rem;
+      } /* default navbar height (change if needed) */
+      @keyframes fadeInUp {
+        0% {
+          opacity: 0;
+          transform: translateY(18px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .animate-fadeInUp {
+        animation: fadeInUp 0.7s ease forwards;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-100">
+    <!-- Navbar -->
+    <nav class="nav-gradient shadow-lg fixed w-full top-0 z-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-20">
+          <!-- Logo -->
+          <div class="flex-shrink-0 flex items-center">
+            <a href="index.html" class="flex items-center">
+              <div class="bg-blue-500 p-2 rounded-lg">
+                <i class="fas fa-futbol text-white text-xl"></i>
+              </div>
+              <span class="ml-3 text-white text-2xl font-bold">
+                Poise<span class="text-blue-200">Games</span>
+              </span>
+            </a>
+          </div>
+
+          <!-- Desktop Menu -->
+          <div class="hidden md:block">
+            <div class="ml-10 flex items-center space-x-8">
+              <a
+                href="index.html"
+                class="text-white hover:text-blue-200 underline-animation font-medium"
+              >
+                <i class="fas fa-home mr-1"></i> Home
+              </a>
+              <a
+                href="predictions.html"
+                class="text-white hover:text-blue-200 underline-animation font-medium"
+              >
+                <i class="fas fa-trophy mr-1"></i> Get Odds
+              </a>
+              <a
+                href="leagues.html"
+                class="text-white hover:text-blue-200 underline-animation font-medium"
+              >
+                <i class="fas fa-list-ol mr-1"></i> Leagues
+              </a>
+              <a
+                href="about.html"
+                class="text-white hover:text-blue-200 underline-animation font-medium"
+              >
+                <i class="fas fa-info-circle mr-1"></i> About
+              </a>
+
+              <!-- Auth Buttons -->
+              <div id="auth-buttons" class="ml-6 flex items-center space-x-4">
+                <a
+                  href="login.html"
+                  class="px-4 py-2 rounded-md text-sm font-medium text-gray-900 bg-white hover:bg-blue-100 transition"
+                >
+                  <i class="fas fa-sign-in-alt mr-1"></i> Login
+                </a>
+                <a
+                  href="signup.html"
+                  class="px-4 py-2 rounded-md text-sm font-medium text-white btn-gradient hover:shadow-md transition"
+                >
+                  <i class="fas fa-user-plus mr-1"></i> Sign Up
+                </a>
+              </div>
+
+              <!-- User Profile -->
+              <div id="user-profile" class="ml-6 hidden">
+                <div class="relative group">
+                  <button class="flex items-center focus:outline-none">
+                    <span class="text-white mr-2" id="username">User</span>
+                    <div
+                      class="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center text-white"
+                    >
+                      <i class="fas fa-user"></i>
+                    </div>
+                  </button>
+                  <div
+                    class="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 hidden group-hover:block"
+                  >
+                    <a
+                      href="#"
+                      class="block px-4 py-2 text-sm text-gray-900 hover:bg-blue-50"
+                    >
+                      <i class="fas fa-user mr-2"></i> Profile
+                    </a>
+                    <a
+                      href="#"
+                      class="block px-4 py-2 text-sm text-gray-900 hover:bg-blue-50"
+                    >
+                      <i class="fas fa-cog mr-2"></i> Settings
+                    </a>
+                    <a
+                      href="login.html"
+                      id="logout-btn"
+                      class="block px-4 py-2 text-sm text-red-500 hover:bg-blue-50"
+                    >
+                      <i class="fas fa-sign-out-alt mr-2"></i> Logout
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mobile menu button -->
+          <div class="md:hidden flex items-center">
+            <button
+              id="mobile-menu-button"
+              class="text-white hover:text-blue-200 focus:outline-none"
+            >
+              <i class="fas fa-bars text-xl"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile menu -->
+      <div id="mobile-menu" class="mobile-menu md:hidden hidden pb-4">
+        <div class="px-4 pt-2 space-y-2">
+          <a
+            href="index.html"
+            class="block px-3 py-3 text-white hover:bg-blue-500/20 rounded-md animate-menu-item"
+            style="animation-delay: 0.1s"
+          >
+            <i class="fas fa-home mr-2 text-blue-200"></i> Home
+          </a>
+          <a
+            href="predictions.html"
+            class="block px-3 py-3 text-white hover:bg-blue-500/20 rounded-md animate-menu-item"
+            style="animation-delay: 0.2s"
+          >
+            <i class="fas fa-trophy mr-2 text-blue-200"></i> Get Odds
+          </a>
+          <a
+            href="leagues.html"
+            class="block px-3 py-3 text-white hover:bg-blue-500/20 rounded-md animate-menu-item"
+            style="animation-delay: 0.3s"
+          >
+            <i class="fas fa-list-ol mr-2 text-blue-200"></i> Leagues
+          </a>
+          <a
+            href="about.html"
+            class="block px-3 py-3 text-white hover:bg-blue-500/20 rounded-md animate-menu-item"
+            style="animation-delay: 0.4s"
+          >
+            <i class="fas fa-info-circle mr-2 text-blue-200"></i> About
+          </a>
+
+          <div class="pt-2 border-t border-blue-500/30">
+            <div id="mobile-auth-buttons" class="space-y-2 mt-2">
+              <a
+                href="login.html"
+                class="block px-3 py-3 text-center text-gray-900 bg-white hover:bg-blue-100 rounded-md animate-menu-item"
+                style="animation-delay: 0.5s"
+              >
+                <i class="fas fa-sign-in-alt mr-2"></i> Login
+              </a>
+              <a
+                href="signup.html"
+                class="block px-3 py-3 text-center text-white btn-gradient hover:shadow-md rounded-md animate-menu-item"
+                style="animation-delay: 0.6s"
+              >
+                <i class="fas fa-user-plus mr-2"></i> Sign Up
+              </a>
+            </div>
+
+            <div id="mobile-user-profile" class="hidden space-y-2 mt-2">
+              <div
+                class="px-3 py-3 flex items-center animate-menu-item"
+                style="animation-delay: 0.5s"
+              >
+                <div
+                  class="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center text-white mr-3"
+                >
+                  <i class="fas fa-user"></i>
+                </div>
+                <span class="text-white" id="mobile-username">User</span>
+              </div>
+              <a
+                href="#"
+                class="block px-3 py-3 text-white hover:bg-blue-500/20 rounded-md animate-menu-item"
+                style="animation-delay: 0.6s"
+              >
+                <i class="fas fa-user mr-2 text-blue-200"></i> Profile
+              </a>
+              <a
+                href="#"
+                class="block px-3 py-3 text-white hover:bg-blue-500/20 rounded-md animate-menu-item"
+                style="animation-delay: 0.7s"
+              >
+                <i class="fas fa-cog mr-2 text-blue-200"></i> Settings
+              </a>
+              <a
+                href="login.html"
+                id="mobile-logout-btn"
+                class="block px-3 py-3 text-red-300 hover:bg-red-500/10 rounded-md animate-menu-item"
+                style="animation-delay: 0.8s"
+              >
+                <i class="fas fa-sign-out-alt mr-2"></i> Logout
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- About Section -->
+    <section
+      id="about"
+      style="
+        padding-top: var(--nav-height, 6rem);
+        scroll-margin-top: var(--nav-height, 6rem);
+      "
+      class="bg-gray-100 pb-16"
+    >
+      <div class="max-w-7xl mx-auto px-4">
+        <!-- Intro -->
+        <div class="text-center mb-12">
+          <h1
+            class="text-4xl md:text-5xl font-extrabold text-gray-900 mb-3 animate-fadeInUp"
+          >
+            About Us
+          </h1>
+          <p
+            class="text-lg text-blue-800 animate-fadeInUp"
+            style="animation-delay: 0.05s"
+          >
+            Learn more about who we are and why bettors trust us every day.
+          </p>
+        </div>
+
+        <!-- About Text + Image -->
+        <div class="grid md:grid-cols-2 gap-10 items-center">
+          <!-- Text -->
+          <div class="space-y-5 animate-fadeInUp" style="animation-delay: 0.1s">
+            <h2 class="text-2xl font-bold text-gray-900">Our Story</h2>
+            <p class="text-gray-700 leading-relaxed">
+              PoiseGames started with one simple idea: make betting smarter, not
+              riskier. We combine deep data analytics with seasoned sports
+              insight to deliver tips you can rely on. From casual bettors to
+              professionals, our mission is to guide you toward better betting
+              decisions every day.
+            </p>
+            <p class="text-gray-700 leading-relaxed">
+              With a growing global audience, we’re proud to serve thousands of
+              bettors with accurate predictions, transparency, and a commitment
+              to excellence.
+            </p>
+          </div>
+
+          <!-- Image Placeholder -->
+          <div
+            class="rounded-2xl overflow-hidden shadow-lg animate-fadeInUp"
+            style="animation-delay: 0.15s"
+          >
+            <img
+              src="assets/img2.jpg"
+              alt="About PoiseGames"
+              class="w-full h-full object-cover"
+            />
+          </div>
+        </div>
+
+        <!-- Mission & Vision -->
+        <div class="grid md:grid-cols-2 gap-6 mt-14">
+          <!-- Mission -->
+          <div
+            class="bg-white rounded-2xl shadow-lg p-6 hover:scale-105 transition-transform duration-300 animate-fadeInUp"
+            style="animation-delay: 0.18s"
+          >
+            <div class="h-2 w-14 bg-blue-500 rounded-full mb-4"></div>
+            <h3 class="text-xl font-bold text-blue-800 mb-3">Our Mission</h3>
+            <p class="text-gray-700">
+              To empower bettors with accurate, data-backed predictions that
+              increase their winning odds while promoting responsible betting
+              practices.
+            </p>
+          </div>
+
+          <!-- Vision -->
+          <div
+            class="bg-blue-50 rounded-2xl shadow-lg p-6 hover:scale-105 transition-transform duration-300 animate-fadeInUp"
+            style="animation-delay: 0.22s"
+          >
+            <div class="h-2 w-14 bg-gray-900 rounded-full mb-4"></div>
+            <h3 class="text-xl font-bold text-gray-900 mb-3">Our Vision</h3>
+            <p class="text-gray-700">
+              To become the most trusted name in betting predictions worldwide,
+              setting the standard for accuracy, innovation, and transparency.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white mt-12">
+      <div
+        class="max-w-7xl mx-auto px-4 py-10 grid grid-cols-1 md:grid-cols-4 gap-8"
+      >
+        <!-- Brand -->
+        <div class="space-y-3">
+          <div class="flex items-center gap-3">
+            <div
+              class="w-10 h-10 rounded-lg bg-blue-500 flex items-center justify-center text-white font-bold"
+            >
+              P
+            </div>
+            <span class="text-xl font-bold">PoiseGames</span>
+          </div>
+          <p class="text-sm text-blue-200">
+            Your go-to source for winning sports strategies.
+          </p>
+          <div class="flex items-center gap-3 mt-3">
+            <a
+              href="https://t.me/adombenson"
+              class="text-blue-200 hover:text-blue-500"
+              ><i class="fab fa-telegram"></i
+            ></a>
+          </div>
+        </div>
+
+        <!-- Links -->
+        <div>
+          <h4 class="font-semibold mb-3 text-blue-200">Quick Links</h4>
+          <ul class="space-y-2 text-sm text-blue-200">
+            <li><a href="about.html" class="hover:text-white">About Us</a></li>
+            <li>
+              <a href="predictions.html" class="hover:text-white">Get Odds</a>
+            </li>
+
+            <li><a href="index.html" class="hover:text-white">Home</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div>
+          <h4 class="font-semibold mb-3 text-blue-200">Contact Us</h4>
+          <ul class="space-y-2 text-sm text-blue-200">
+            <li class="flex items-center">
+              <i class="fas fa-envelope mr-2 text-blue-500"></i>
+              <a href="mailto:info@poisegames.com" class="hover:text-white"
+                >poisegames6@gmail.com</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-blue-500/30">
+        <div
+          class="max-w-7xl mx-auto px-4 py-4 flex flex-col md:flex-row items-center justify-between text-xs text-blue-200"
+        >
+          <span
+            >&copy; <span id="year-about"></span> PoiseGames. All rights
+            reserved.</span
+          >
+          <div class="mt-3 md:mt-0">
+            Built with <span style="color: #3b82f6">data</span> +
+            <span style="color: #1e40af">intuition</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Navbar height auto-adjust
+      (function () {
+        const nav = document.querySelector("nav");
+        if (nav) {
+          const h = Math.ceil(nav.getBoundingClientRect().height) + "px";
+          document.documentElement.style.setProperty("--nav-height", h);
+        }
+      })();
+
+      // Footer year
+      document.getElementById("year-about").textContent =
+        new Date().getFullYear();
+
+      // Mobile menu toggle
+      const mobileMenuButton = document.getElementById("mobile-menu-button");
+      const mobileMenu = document.getElementById("mobile-menu");
+
+      mobileMenuButton.addEventListener("click", () => {
+        mobileMenu.classList.toggle("hidden");
+      });
+
+      // Close mobile menu when clicking outside
+      document.addEventListener("click", (event) => {
+        const isClickInside =
+          mobileMenu.contains(event.target) ||
+          mobileMenuButton.contains(event.target);
+        if (!isClickInside && !mobileMenu.classList.contains("hidden")) {
+          mobileMenu.classList.add("hidden");
+        }
+      });
+
+      // Simulated login state with localStorage persistence
+      let isLoggedIn = localStorage.getItem("isLoggedIn") === "true";
+      const authButtons = document.getElementById("auth-buttons");
+      const userProfile = document.getElementById("user-profile");
+      const mobileAuthButtons = document.getElementById("mobile-auth-buttons");
+      const mobileUserProfile = document.getElementById("mobile-user-profile");
+      const usernameDisplay = document.getElementById("username");
+      const mobileUsernameDisplay = document.getElementById("mobile-username");
+      const storedUsername = localStorage.getItem("username") || "User";
+
+      function updateAuthUI() {
+        if (isLoggedIn) {
+          authButtons.classList.add("hidden");
+          userProfile.classList.remove("hidden");
+          mobileAuthButtons.classList.add("hidden");
+          mobileUserProfile.classList.remove("hidden");
+          usernameDisplay.textContent = storedUsername;
+          mobileUsernameDisplay.textContent = storedUsername;
+        } else {
+          authButtons.classList.remove("hidden");
+          userProfile.classList.add("hidden");
+          mobileAuthButtons.classList.remove("hidden");
+          mobileUserProfile.classList.add("hidden");
+        }
+      }
+
+      // Logout functionality
+      document.getElementById("logout-btn")?.addEventListener("click", (e) => {
+        e.preventDefault();
+        localStorage.setItem("isLoggedIn", "false");
+        localStorage.removeItem("username");
+        isLoggedIn = false;
+        updateAuthUI();
+        window.location.href = "login.html";
+      });
+
+      document
+        .getElementById("mobile-logout-btn")
+        ?.addEventListener("click", (e) => {
+          e.preventDefault();
+          localStorage.setItem("isLoggedIn", "false");
+          localStorage.removeItem("username");
+          isLoggedIn = false;
+          updateAuthUI();
+          mobileMenu.classList.add("hidden");
+          window.location.href = "login.html";
+        });
+
+      // Initialize
+      updateAuthUI();
+    </script>
+  </body>
+</html>

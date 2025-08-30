@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PredictPro - Users Management</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --primary: #3a86ff;
+        --primary-dark: #2667cc;
+        --secondary: #8338ec;
+        --light: #f8f9fa;
+        --dark: #212529;
+        --success: #06d6a0;
+        --danger: #ef476f;
+        --warning: #ffd166;
+        --sidebar-width: 250px;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        transition: all 0.3s ease;
+      }
+
+      body {
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+        background-color: #f5f7fb;
+        color: var(--dark);
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      /* App Layout */
+      .app-container {
+        display: flex;
+        min-height: 100vh;
+      }
+
+      /* Header styles */
+      .header {
+        background: white;
+        color: var(--dark);
+        padding: 1rem 1.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        width: 100%;
+      }
+
+      .menu-toggle {
+        background: none;
+        border: none;
+        color: var(--dark);
+        font-size: 1.5rem;
+        cursor: pointer;
+        display: none;
+      }
+
+      /* Sidebar */
+      .sidebar {
+        width: var(--sidebar-width);
+        height: 100vh;
+        background: white;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 1000;
+        border-right: 1px solid rgba(0, 0, 0, 0.05);
+        overflow-y: auto;
+      }
+
+      .sidebar-header {
+        padding: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+      }
+
+      .sidebar-header h3 {
+        color: var(--primary);
+        font-weight: 600;
+      }
+
+      .sidebar-nav {
+        padding: 1rem 0;
+      }
+
+      .sidebar-nav a {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: var(--dark);
+        padding: 0.8rem 1.5rem;
+        text-decoration: none;
+        font-weight: 500;
+        transition: all 0.3s;
+      }
+
+      .sidebar-nav a:hover {
+        background: rgba(58, 134, 255, 0.1);
+        color: var(--primary);
+      }
+
+      .sidebar-nav a.active {
+        background: rgba(58, 134, 255, 0.15);
+        color: var(--primary);
+      }
+
+      .sidebar-nav a i {
+        width: 24px;
+        text-align: center;
+        color: var(--primary);
+      }
+
+      /* Main content styles */
+      .main-content {
+        flex: 1;
+        padding: 1.5rem;
+        margin-left: var(--sidebar-width);
+        width: calc(100% - var(--sidebar-width));
+        max-width: 1200px;
+      }
+
+      /* Users header */
+      .users-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+      }
+
+      .users-header h1 {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: var(--dark);
+      }
+
+      .search-bar {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: white;
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        border: 1px solid rgba(0, 0, 0, 0.05);
+      }
+
+      .search-bar input {
+        border: none;
+        outline: none;
+        padding: 0.5rem;
+        width: 200px;
+      }
+
+      /* Users stats */
+      .users-stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .stat-card {
+        background: white;
+        border-radius: 12px;
+        padding: 1.5rem;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        border: 1px solid rgba(0, 0, 0, 0.05);
+      }
+
+      .stat-card .stat-title {
+        font-size: 0.9rem;
+        color: #64748b;
+        margin-bottom: 0.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .stat-card .stat-value {
+        font-size: 1.75rem;
+        font-weight: 600;
+        color: var(--dark);
+        margin-bottom: 0.25rem;
+      }
+
+      .stat-card .stat-change {
+        font-size: 0.8rem;
+        color: var(--success);
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+      }
+
+      /* Users table */
+      .users-table-container {
+        background: white;
+        border-radius: 12px;
+        padding: 1.5rem;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        border: 1px solid rgba(0, 0, 0, 0.05);
+        overflow-x: auto;
+      }
+
+      .users-table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      .users-table th {
+        text-align: left;
+        padding: 0.75rem 1rem;
+        font-weight: 500;
+        color: #64748b;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+      }
+
+      .users-table td {
+        padding: 1rem;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+      }
+
+      .users-table tr:last-child td {
+        border-bottom: none;
+      }
+
+      .users-table tr:hover {
+        background: rgba(58, 134, 255, 0.05);
+      }
+
+      .user-info {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .user-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: rgba(58, 134, 255, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--primary);
+      }
+
+      .user-name {
+        font-weight: 500;
+      }
+
+      .user-email {
+        font-size: 0.8rem;
+        color: #64748b;
+      }
+
+      .status-badge {
+        display: inline-block;
+        padding: 0.25rem 0.75rem;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 500;
+      }
+
+      .status-active {
+        background: rgba(6, 214, 160, 0.1);
+        color: #06d6a0;
+      }
+
+      .status-inactive {
+        background: rgba(239, 71, 111, 0.1);
+        color: #ef476f;
+      }
+
+      .action-btn {
+        background: none;
+        border: none;
+        cursor: pointer;
+        color: var(--primary);
+        font-size: 1rem;
+      }
+
+      /* Responsive adjustments */
+      @media (max-width: 1024px) {
+        .users-stats {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 768px) {
+        .sidebar {
+          transform: translateX(-100%);
+          transition: transform 0.3s ease;
+        }
+
+        .sidebar.open {
+          transform: translateX(0);
+        }
+
+        .main-content {
+          margin-left: 0;
+          width: 100%;
+        }
+
+        .menu-toggle {
+          display: block;
+        }
+
+        .users-header {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 1rem;
+        }
+
+        .search-bar {
+          width: 100%;
+        }
+
+        .search-bar input {
+          width: 100%;
+        }
+
+        .users-stats {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app-container">
+      <!-- Sidebar -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <i class="fas fa-chart-line"></i>
+          <h3>PredictPro</h3>
+        </div>
+        <nav class="sidebar-nav">
+          <a href="index.html">
+            <i class="fas fa-tachometer-alt"></i>
+            Dashboard
+          </a>
+          <a href="predictions.html">
+            <i class="fas fa-bullseye"></i>
+            Predictions
+          </a>
+          <a href="users.html" class="active">
+            <i class="fas fa-users"></i>
+            Users
+          </a>
+          <a href="../index.html">
+            <i class="fas fa-wallet"></i>
+            Go to website
+          </a>
+          <a href="settings.html">
+            <i class="fas fa-cog"></i>
+            Settings
+          </a>
+          <a href="#" onclick="logout()">
+            <i class="fas fa-sign-out-alt"></i>
+            Logout
+          </a>
+        </nav>
+      </aside>
+
+      <!-- Main Content -->
+      <div class="content-wrapper">
+        <header class="header">
+          <button class="menu-toggle" id="menuToggle">
+            <i class="fas fa-bars"></i>
+          </button>
+          <h1>Users Management</h1>
+          <div class="user-avatar">
+            <i class="fas fa-user-circle"></i>
+          </div>
+        </header>
+
+        <main class="main-content">
+          <!-- Users Header -->
+          <div class="users-header">
+            <h1>All Users</h1>
+            <div class="search-bar">
+              <i class="fas fa-search"></i>
+              <input type="text" placeholder="Search users..." />
+            </div>
+          </div>
+
+          <!-- Users Stats -->
+          <div class="users-stats">
+            <div class="stat-card">
+              <div class="stat-title">
+                <i class="fas fa-users"></i>
+                Total Users
+              </div>
+              <div class="stat-value" id="total-users">0</div>
+              <div class="stat-change">
+                <i class="fas fa-arrow-up"></i>
+                Loading...
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-title">
+                <i class="fas fa-user-check"></i>
+                Active Users
+              </div>
+              <div class="stat-value" id="active-users">0</div>
+              <div class="stat-change">
+                <i class="fas fa-arrow-up"></i>
+                Loading...
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-title">
+                <i class="fas fa-user-clock"></i>
+                New This Month
+              </div>
+              <div class="stat-value" id="new-users">0</div>
+              <div class="stat-change">
+                <i class="fas fa-arrow-up"></i>
+                Loading...
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-title">
+                <i class="fas fa-wallet"></i>
+                Paying Users
+              </div>
+              <div class="stat-value" id="paying-users">0</div>
+              <div class="stat-change">
+                <i class="fas fa-arrow-up"></i>
+                Loading...
+              </div>
+            </div>
+          </div>
+
+          <!-- Users Table -->
+          <div class="users-table-container">
+            <table class="users-table">
+              <thead>
+                <tr>
+                  <th>User</th>
+                  <th>Status</th>
+                  <th>Joined</th>
+                  <th>Last Active</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="users-table-body">
+                <tr>
+                  <td colspan="5" style="text-align: center">
+                    Loading users...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      // Initialize Supabase
+      const supabaseUrl = "https://sqbylpcudokzbolinkei.supabase.co";
+      const supabaseKey =
+        "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNxYnlscGN1ZG9remJvbGlua2VpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTEzOTQyMjIsImV4cCI6MjA2Njk3MDIyMn0.mXiV1lc7uxaNM3EioLDQ9CH9nYJY7dJvhiKbyJQRekU";
+      const supabase = window.supabase.createClient(supabaseUrl, supabaseKey);
+
+      // Mobile sidebar toggle
+      document
+        .getElementById("menuToggle")
+        .addEventListener("click", function () {
+          document.getElementById("sidebar").classList.toggle("open");
+        });
+
+      // Format date
+      function formatDate(dateString) {
+        const options = {
+          year: "numeric",
+          month: "short",
+          day: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+        };
+        return new Date(dateString).toLocaleDateString("en-US", options);
+      }
+
+      // Calculate percentage change
+      function calculateChange(current, previous) {
+        if (previous === 0) return 100;
+        return ((current - previous) / previous) * 100;
+      }
+
+      // Format percentage change
+      function formatChange(change) {
+        const isPositive = change >= 0;
+        const arrow = isPositive ? "fa-arrow-up" : "fa-arrow-down";
+        const colorClass = isPositive ? "" : "negative";
+        return {
+          html: `<i class="fas ${arrow}"></i> ${Math.abs(change).toFixed(1)}%`,
+          class: colorClass,
+        };
+      }
+
+      // Fetch users data from Supabase
+      async function fetchUsersData() {
+        try {
+          // Fetch total users count
+          const { count: totalUsers } = await supabase
+            .from("users")
+            .select("*", { count: "exact", head: true });
+
+          // Fetch active users (last active within 30 days)
+          const { count: activeUsers } = await supabase
+            .from("users")
+            .select("*", { count: "exact", head: true })
+            .gt(
+              "last_active",
+              new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString()
+            );
+
+          // Fetch new users this month
+          const currentMonthStart = new Date();
+          currentMonthStart.setDate(1);
+          currentMonthStart.setHours(0, 0, 0, 0);
+
+          const { count: newUsers } = await supabase
+            .from("users")
+            .select("*", { count: "exact", head: true })
+            .gt("created_at", currentMonthStart.toISOString());
+
+          // Fetch paying users (assuming you have a subscription table)
+          const { count: payingUsers } = await supabase
+            .from("subscriptions")
+            .select("user_id", { count: "exact", head: true })
+            .eq("status", "active");
+
+          // Update stats
+          if (totalUsers !== null) {
+            document.getElementById("total-users").textContent = totalUsers;
+
+            // For demo - in real app fetch previous period data
+            const change = calculateChange(
+              totalUsers,
+              Math.floor(totalUsers * 0.9)
+            );
+            const changeFormatted = formatChange(change);
+            document.querySelector("#total-users + .stat-change").innerHTML =
+              changeFormatted.html;
+            if (changeFormatted.class) {
+              document
+                .querySelector("#total-users + .stat-change")
+                .classList.add(changeFormatted.class);
+            }
+          }
+
+          if (activeUsers !== null) {
+            document.getElementById("active-users").textContent = activeUsers;
+          }
+
+          if (newUsers !== null) {
+            document.getElementById("new-users").textContent = newUsers;
+          }
+
+          if (payingUsers !== null) {
+            document.getElementById("paying-users").textContent = payingUsers;
+          }
+
+          // Fetch users for table
+          const { data: users, error } = await supabase
+            .from("users")
+            .select("*")
+            .order("created_at", { ascending: false })
+            .limit(20);
+
+          if (users && users.length > 0) {
+            const tableBody = document.getElementById("users-table-body");
+            tableBody.innerHTML = "";
+
+            users.forEach((user) => {
+              const row = document.createElement("tr");
+              row.innerHTML = `
+              <td>
+                <div class="user-info">
+                  <div class="user-avatar">
+                    ${user.name ? user.name.charAt(0).toUpperCase() : "U"}
+                  </div>
+                  <div>
+                    <div class="user-name">${user.name || "Unknown User"}</div>
+                    <div class="user-email">${user.email || "No email"}</div>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <span class="status-badge ${
+                  user.last_active &&
+                  new Date(user.last_active) >
+                    new Date(Date.now() - 30 * 24 * 60 * 60 * 1000)
+                    ? "status-active"
+                    : "status-inactive"
+                }">
+                  ${
+                    user.last_active &&
+                    new Date(user.last_active) >
+                      new Date(Date.now() - 30 * 24 * 60 * 60 * 1000)
+                      ? "Active"
+                      : "Inactive"
+                  }
+                </span>
+              </td>
+              <td>${formatDate(user.created_at)}</td>
+              <td>${
+                user.last_active ? formatDate(user.last_active) : "Never"
+              }</td>
+              <td>
+                <button class="action-btn">
+                  <i class="fas fa-ellipsis-v"></i>
+                </button>
+              </td>
+            `;
+              tableBody.appendChild(row);
+            });
+          } else {
+            document.getElementById("users-table-body").innerHTML = `
+            <tr>
+              <td colspan="5" style="text-align: center;">No users found</td>
+            </tr>
+          `;
+          }
+        } catch (error) {
+          console.error("Error fetching users data:", error);
+
+          // Show error states
+          document.getElementById("total-users").textContent = "Error";
+          document.getElementById("active-users").textContent = "Error";
+          document.getElementById("new-users").textContent = "Error";
+          document.getElementById("paying-users").textContent = "Error";
+
+          document.getElementById("users-table-body").innerHTML = `
+          <tr>
+            <td colspan="5" style="text-align: center;">Failed to load users</td>
+          </tr>
+        `;
+        }
+      }
+
+      // Initialize the page
+      document.addEventListener("DOMContentLoaded", fetchUsersData);
+      // Logout function (place this outside any existing event listeners)
+      async function logout() {
+        try {
+          const { error } = await supabase.auth.signOut();
+          if (error) throw error;
+          window.location.href = "../login.html"; // Adjust to your existing login page URL if different
+        } catch (error) {
+          console.error("Logout error:", error);
+          alert("Failed to logout. Please try again.");
+        }
+      }
+      document.addEventListener("DOMContentLoaded", async () => {
+        // Check if user is authenticated
+        const {
+          data: { user },
+        } = await supabase.auth.getUser();
+        if (!user) {
+          window.location.href = "../login.html"; // Redirect to login if not authenticated
+          return; // Stop further execution
+        }
+
+        // Your existing initialization code (e.g., fetchUsersData, fetchProfile) goes here
+      });
+    </script>
+  </body>
+</html>

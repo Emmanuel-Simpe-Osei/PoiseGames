@@ -1,0 +1,414 @@
+<link href="./output.css" rel="stylesheet" />
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BetPredict Pro - Premium Betting Insights</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      .nav-gradient {
+        background: linear-gradient(135deg, #0b5fb0 0%, #0f214d 100%);
+      }
+      .btn-gradient {
+        background: linear-gradient(135deg, #2ba3ec 0%, #0b5fb0 100%);
+      }
+      .btn-gradient:hover {
+        background: linear-gradient(135deg, #0b5fb0 0%, #2ba3ec 100%);
+      }
+      .underline-animation {
+        position: relative;
+      }
+      .underline-animation:after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: -4px;
+        left: 0;
+        background-color: #2ba3ec;
+        transition: width 0.3s;
+      }
+      .underline-animation:hover:after {
+        width: 100%;
+      }
+      .mobile-menu {
+        background: linear-gradient(135deg, #0b5fb0 0%, #0f214d 100%);
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(-10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .animate-menu-item {
+        animation: fadeIn 0.3s ease forwards;
+      }
+    </style>
+  </head>
+  <body class="bg-[#EBFCFF]">
+    <!-- Navbar -->
+
+    <nav class="nav-gradient shadow-lg fixed w-full top-0 z-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-20">
+          <!-- Logo -->
+          <div class="flex-shrink-0 flex items-center">
+            <a href="#" class="flex items-center">
+              <div class="bg-[#2BA3EC] p-2 rounded-lg">
+                <i class="fas fa-chart-line text-[#EFEDCE] text-xl"></i>
+              </div>
+              <span class="ml-3 text-white text-2xl font-bold">
+                Bet<span class="text-[#AAF1FF]">Predict</span>
+              </span>
+            </a>
+          </div>
+
+          <!-- Desktop Menu -->
+          <div class="hidden md:block">
+            <div class="ml-10 flex items-center space-x-8">
+              <a
+                href="#"
+                class="text-[#EBFCFF] hover:text-[#AAF1FF] underline-animation font-medium"
+              >
+                <i class="fas fa-home mr-1"></i> Home
+              </a>
+              <a
+                href="predictions.html"
+                class="text-[#EBFCFF] hover:text-[#AAF1FF] underline-animation font-medium"
+              >
+                <i class="fas fa-trophy mr-1"></i> Games
+              </a>
+              <a
+                href="about.html"
+                class="text-[#EBFCFF] hover:text-[#AAF1FF] underline-animation font-medium"
+              >
+                <i class="fas fa-info-circle mr-1"></i> About
+              </a>
+              <a
+                href="contact.html"
+                class="text-[#EBFCFF] hover:text-[#AAF1FF] underline-animation font-medium"
+              >
+                <i class="fas fa-envelope mr-1"></i> Contact
+              </a>
+
+              <!-- Auth Buttons -->
+              <div id="auth-buttons" class="ml-6 flex items-center space-x-4">
+                <a
+                  href="login.html"
+                  class="px-4 py-2 rounded-md text-sm font-medium text-[#0F214D] bg-[#EFEDCE] hover:bg-[#AAF1FF] transition"
+                >
+                  <i class="fas fa-sign-in-alt mr-1"></i> Login
+                </a>
+                <a
+                  href="signup.html"
+                  class="px-4 py-2 rounded-md text-sm font-medium text-white btn-gradient hover:shadow-md transition"
+                >
+                  <i class="fas fa-user-plus mr-1"></i> Sign Up
+                </a>
+              </div>
+
+              <!-- User Profile -->
+              <div id="user-profile" class="ml-6 hidden">
+                <div class="relative">
+                  <button class="flex items-center focus:outline-none">
+                    <span class="text-[#EBFCFF] mr-2">John</span>
+                    <div
+                      class="w-8 h-8 rounded-full bg-[#2BA3EC] flex items-center justify-center text-white"
+                    >
+                      <i class="fas fa-user"></i>
+                    </div>
+                  </button>
+                  <div
+                    class="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 hidden group-hover:block"
+                  >
+                    <a
+                      href="#"
+                      class="block px-4 py-2 text-sm text-[#0F214D] hover:bg-[#EBFCFF]"
+                    >
+                      <i class="fas fa-user mr-2"></i> Profile
+                    </a>
+                    <a
+                      href="settings.html"
+                      class="block px-4 py-2 text-sm text-[#0F214D] hover:bg-[#EBFCFF]"
+                    >
+                      <i class="fas fa-cog mr-2"></i> Settings
+                    </a>
+                    <a
+                      href="login.html"
+                      id="logout-btn"
+                      class="block px-4 py-2 text-sm text-red-500 hover:bg-[#EBFCFF]"
+                    >
+                      <i class="fas fa-sign-out-alt mr-2"></i> Logout
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mobile menu button -->
+          <div class="md:hidden flex items-center">
+            <button
+              id="mobile-menu-button"
+              class="text-[#EBFCFF] hover:text-[#AAF1FF] focus:outline-none"
+            >
+              <i class="fas fa-bars text-xl"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile menu -->
+      <div id="mobile-menu" class="mobile-menu md:hidden hidden pb-4">
+        <div class="px-4 pt-2 space-y-2">
+          <a
+            href="#"
+            class="block px-3 py-3 text-[#EBFCFF] hover:bg-[#2BA3EC]/30 rounded-md animate-menu-item"
+            style="animation-delay: 0.1s"
+          >
+            <i class="fas fa-home mr-2 text-[#AAF1FF]"></i> Home
+          </a>
+          <a
+            href="#"
+            class="block px-3 py-3 text-[#EBFCFF] hover:bg-[#2BA3EC]/30 rounded-md animate-menu-item"
+            style="animation-delay: 0.2s"
+          >
+            <i class="fas fa-trophy mr-2 text-[#AAF1FF]"></i> Games
+          </a>
+          <a
+            href="#"
+            class="block px-3 py-3 text-[#EBFCFF] hover:bg-[#2BA3EC]/30 rounded-md animate-menu-item"
+            style="animation-delay: 0.3s"
+          >
+            <i class="fas fa-info-circle mr-2 text-[#AAF1FF]"></i> About
+          </a>
+          <a
+            href="#"
+            class="block px-3 py-3 text-[#EBFCFF] hover:bg-[#2BA3EC]/30 rounded-md animate-menu-item"
+            style="animation-delay: 0.4s"
+          >
+            <i class="fas fa-envelope mr-2 text-[#AAF1FF]"></i> Contact
+          </a>
+
+          <div class="pt-2 border-t border-[#2BA3EC]/30">
+            <div id="mobile-auth-buttons" class="space-y-2 mt-2">
+              <a
+                href="#"
+                class="block px-3 py-3 text-center text-[#0F214D] bg-[#EFEDCE] hover:bg-[#AAF1FF] rounded-md animate-menu-item"
+                style="animation-delay: 0.5s"
+              >
+                <i class="fas fa-sign-in-alt mr-2"></i> Login
+              </a>
+              <a
+                href="#"
+                class="block px-3 py-3 text-center text-white btn-gradient hover:shadow-md rounded-md animate-menu-item"
+                style="animation-delay: 0.6s"
+              >
+                <i class="fas fa-user-plus mr-2"></i> Sign Up
+              </a>
+            </div>
+
+            <div id="mobile-user-profile" class="hidden space-y-2 mt-2">
+              <div
+                class="px-3 py-3 flex items-center animate-menu-item"
+                style="animation-delay: 0.5s"
+              >
+                <div
+                  class="w-8 h-8 rounded-full bg-[#2BA3EC] flex items-center justify-center text-white mr-3"
+                >
+                  <i class="fas fa-user"></i>
+                </div>
+                <span class="text-[#EBFCFF]">John Doe</span>
+              </div>
+              <a
+                href="#"
+                class="block px-3 py-3 text-[#EBFCFF] hover:bg-[#2BA3EC]/30 rounded-md animate-menu-item"
+                style="animation-delay: 0.6s"
+              >
+                <i class="fas fa-user mr-2 text-[#AAF1FF]"></i> Profile
+              </a>
+              <a
+                href="#"
+                class="block px-3 py-3 text-[#EBFCFF] hover:bg-[#2BA3EC]/30 rounded-md animate-menu-item"
+                style="animation-delay: 0.7s"
+              >
+                <i class="fas fa-cog mr-2 text-[#AAF1FF]"></i> Settings
+              </a>
+              <a
+                href="#"
+                id="mobile-logout-btn"
+                class="block px-3 py-3 text-red-300 hover:bg-red-500/10 rounded-md animate-menu-item"
+                style="animation-delay: 0.8s"
+              >
+                <i class="fas fa-sign-out-alt mr-2"></i> Logout
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+    <!-- Signup Section -->
+    <div class="flex justify-center items-center min-h-screen bg-gray-100">
+      <div class="bg-white p-8 rounded-2xl shadow-lg w-full max-w-md">
+        <h2 class="text-2xl font-bold text-center text-gray-800 mb-6">
+          Create Account
+        </h2>
+        <form id="signup-form" class="space-y-4">
+          <div>
+            <label class="block text-gray-700 font-medium">Name</label>
+            <input
+              type="text"
+              id="name"
+              required
+              class="mt-1 w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"
+            />
+          </div>
+          <div>
+            <label class="block text-gray-700 font-medium">Email</label>
+            <input
+              type="email"
+              id="email"
+              required
+              class="mt-1 w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"
+            />
+          </div>
+          <div>
+            <label class="block text-gray-700 font-medium">Password</label>
+            <input
+              type="password"
+              id="password"
+              required
+              class="mt-1 w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"
+            />
+          </div>
+          <button
+            type="submit"
+            class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition"
+          >
+            Sign Up
+          </button>
+        </form>
+        <p class="text-sm text-gray-600 text-center mt-4">
+          Already have an account?
+          <a href="login.html" class="text-blue-600 hover:underline">Login</a>
+        </p>
+        <p
+          id="signup-message"
+          class="text-center mt-3 text-green-600 font-semibold"
+        ></p>
+      </div>
+    </div>
+
+    <!-- Supabase & Script -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+    <script>
+      const supabaseUrl = "https://sqbylpcudokzbolinkei.supabase.co"; // Replace
+      const supabaseKey =
+        "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNxYnlscGN1ZG9remJvbGlua2VpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTEzOTQyMjIsImV4cCI6MjA2Njk3MDIyMn0.mXiV1lc7uxaNM3EioLDQ9CH9nYJY7dJvhiKbyJQRekU"; // Replace
+      const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey);
+
+      document
+        .getElementById("signup-form")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const name = document.getElementById("name").value;
+          const email = document.getElementById("email").value;
+          const password = document.getElementById("password").value;
+
+          const { data, error } = await supabaseClient.auth.signUp({
+            email: email,
+            password: password,
+            options: { data: { name: name } },
+          });
+
+          const msg = document.getElementById("signup-message");
+          if (error) {
+            msg.textContent = error.message;
+            msg.classList.replace("text-green-600", "text-red-600");
+          } else {
+            msg.textContent = "Sign up successful! Redirecting...";
+            msg.classList.replace("text-red-600", "text-green-600");
+            setTimeout(() => (window.location.href = "predictions.html"), 2000);
+          }
+        });
+    </script>
+
+    <script>
+      // Mobile menu toggle
+      const mobileMenuButton = document.getElementById("mobile-menu-button");
+      const mobileMenu = document.getElementById("mobile-menu");
+
+      mobileMenuButton.addEventListener("click", () => {
+        mobileMenu.classList.toggle("hidden");
+      });
+
+      // Auth state management
+      //   let isLoggedIn = false;
+
+      //   function toggleAuthState() {
+      //     isLoggedIn = !isLoggedIn;
+      //     updateAuthUI();
+      //   }
+
+      //   function updateAuthUI() {
+      //     const authButtons = document.getElementById("auth-buttons");
+      //     const userProfile = document.getElementById("user-profile");
+      //     const mobileAuthButtons = document.getElementById(
+      //       "mobile-auth-buttons"
+      //     );
+      //     const mobileUserProfile = document.getElementById(
+      //       "mobile-user-profile"
+      //     );
+
+      //     if (isLoggedIn) {
+      //       authButtons.classList.add("hidden");
+      //       userProfile.classList.remove("hidden");
+      //       mobileAuthButtons.classList.add("hidden");
+      //       mobileUserProfile.classList.remove("hidden");
+      //     } else {
+      //       authButtons.classList.remove("hidden");
+      //       userProfile.classList.add("hidden");
+      //       mobileAuthButtons.classList.remove("hidden");
+      //       mobileUserProfile.classList.add("hidden");
+      //     }
+      //   }
+
+      //   // Initialize
+      //   updateAuthUI();
+
+      //   // Button event listeners
+      //   document
+      //     .querySelectorAll("#auth-buttons a, #mobile-auth-buttons a")
+      //     .forEach((btn) => {
+      //       btn.addEventListener("click", (e) => {
+      //         e.preventDefault();
+      //         toggleAuthState();
+      //       });
+      //     });
+
+      //   document.getElementById("logout-btn")?.addEventListener("click", (e) => {
+      //     e.preventDefault();
+      //     toggleAuthState();
+      //   });
+
+      //   document
+      //     .getElementById("mobile-logout-btn")
+      //     ?.addEventListener("click", (e) => {
+      //       e.preventDefault();
+      //       toggleAuthState();
+      //       mobileMenu.classList.add("hidden");
+      //     });
+    </script>
+  </body>
+</html>
